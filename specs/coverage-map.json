@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "milestone": "M01",
+  "scope": "SPECIFICATION_ONLY",
+  "gates": [
+    "V01",
+    "V11",
+    "V26"
+  ],
+  "implemented_checks": [
+    {
+      "entry_point": "scripts/check_contracts.py:main",
+      "gates": [
+        "V01",
+        "V11"
+      ]
+    },
+    {
+      "entry_point": "scripts/check_lifecycle.py:check_lifecycle",
+      "gates": [
+        "V01"
+      ]
+    },
+    {
+      "entry_point": "scripts/check_review.py:ContractReview.run",
+      "gates": [
+        "V01",
+        "V11"
+      ]
+    },
+    {
+      "entry_point": "scripts/check_vectors.py:check_vectors",
+      "gates": [
+        "V26"
+      ]
+    },
+    {
+      "command": "node scripts/generate_vectors.mjs --check",
+      "gates": [
+        "V26"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "priority": "P0",
+      "build": "M01, M04",
+      "runtime_case_groups": [
+        "V11",
+        "V12"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V11, V12"
+    },
+    {
+      "id": "FR-02",
+      "priority": "P0",
+      "build": "M03, M04",
+      "runtime_case_groups": [
+        "V07",
+        "V08",
+        "V09",
+        "V15"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V07\u2013V09, V15"
+    },
+    {
+      "id": "FR-03",
+      "priority": "P0",
+      "build": "M04, M05",
+      "runtime_case_groups": [
+        "V13",
+        "V16",
+        "V17",
+        "V18"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V13, V16\u2013V18"
+    },
+    {
+      "id": "FR-04",
+      "priority": "P0",
+      "build": "M04",
+      "runtime_case_groups": [
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V12\u2013V17"
+    },
+    {
+      "id": "FR-05",
+      "priority": "P0",
+      "build": "M03\u2013M11",
+      "runtime_case_groups": [
+        "V08",
+        "V09",
+        "V15",
+        "V21",
+        "V22",
+        "V27",
+        "V30",
+        "V40",
+        "V41",
+        "V42",
+        "V43",
+        "V44",
+        "V45"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V08, V09, V15, V21, V22, V27, V30, V40\u2013V45"
+    },
+    {
+      "id": "FR-06",
+      "priority": "P0",
+      "build": "M04, M10",
+      "runtime_case_groups": [
+        "V15",
+        "V40"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V15, V40"
+    },
+    {
+      "id": "FR-07",
+      "priority": "P0",
+      "build": "M10",
+      "runtime_case_groups": [
+        "V41",
+        "V42",
+        "V43",
+        "V44"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V41\u2013V44"
+    },
+    {
+      "id": "FR-08",
+      "priority": "P0",
+      "build": "M04, M06\u2013M10",
+      "runtime_case_groups": [
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "V32",
+        "V33",
+        "V34",
+        "V35",
+        "V36",
+        "V37",
+        "V38",
+        "V39",
+        "V44"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V25\u2013V28, V32\u2013V39, V44"
+    },
+    {
+      "id": "FR-09",
+      "priority": "P0",
+      "build": "M05\u2013M09",
+      "runtime_case_groups": [
+        "V24",
+        "V28",
+        "V29",
+        "V30",
+        "V38"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V24, V28\u2013V30, V38"
+    },
+    {
+      "id": "FR-10",
+      "priority": "P0",
+      "build": "M05, M09",
+      "runtime_case_groups": [
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V29",
+        "V33",
+        "V34",
+        "V35",
+        "V36",
+        "V37",
+        "V38",
+        "V39",
+        "V50"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V18\u2013V23, V29, V33\u2013V39, V50"
+    },
+    {
+      "id": "FR-11",
+      "priority": "P1",
+      "build": "M03, M07, M10",
+      "runtime_case_groups": [
+        "V09",
+        "V30",
+        "V31",
+        "V51"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V09, V30, V31, V51"
+    },
+    {
+      "id": "FR-12",
+      "priority": "P1",
+      "build": "M03, M04, M10",
+      "runtime_case_groups": [
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V44",
+        "V45"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V07\u2013V10, V44, V45"
+    },
+    {
+      "id": "FR-13",
+      "priority": "P1",
+      "build": "M05, M09, M10",
+      "runtime_case_groups": [
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V35",
+        "V36",
+        "V37",
+        "V38",
+        "V39",
+        "V44"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V19\u2013V23, V35\u2013V39, V44"
+    },
+    {
+      "id": "FR-14",
+      "priority": "P1",
+      "build": "M02, M07, M08, M11\u2013M15",
+      "runtime_case_groups": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V30",
+        "V46",
+        "V47",
+        "V48",
+        "V49",
+        "V50",
+        "V51",
+        "V52",
+        "V53",
+        "V54",
+        "V55",
+        "V56",
+        "V57",
+        "V58",
+        "V59",
+        "V60",
+        "V61",
+        "V62",
+        "V63",
+        "V64",
+        "V65"
+      ],
+      "runtime_test_names": [],
+      "runtime_status": "NOT_IMPLEMENTED",
+      "production_qualification": "NOT_SELECTED",
+      "static_evidence_only": true,
+      "runtime_case_families": "V01\u2013V06, V30, V46\u2013V65 as selected"
+    }
+  ],
+  "runtime_registration": "M02 creates the actual test runner/map; add real test names per implementing milestone, without treating these specification results as runtime passes."
+}

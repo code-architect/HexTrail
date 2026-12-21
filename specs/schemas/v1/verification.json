@@ -53,5 +53,60 @@
     "local_inclusion",
     "canonical_receipt"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "not": {
+              "const": "PENDING"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "checked_at",
+          "policy_version",
+          "evidence_source"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_inclusion": {
+            "const": "VALID"
+          },
+          "canonical_receipt": {
+            "const": "VALID"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "LOCAL_VALID"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_inclusion": {
+            "const": "VALID"
+          }
+        }
+      }
+    }
+  ]
 }

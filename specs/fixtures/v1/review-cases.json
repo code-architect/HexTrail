@@ -1,0 +1,107 @@
+[
+  {
+    "id": "verified_requires_metadata",
+    "schema": "verification",
+    "value": {
+      "state": "VERIFIED",
+      "local_inclusion": "VALID",
+      "canonical_receipt": "VALID"
+    },
+    "valid": false
+  },
+  {
+    "id": "verified_requires_valid_receipt",
+    "schema": "verification",
+    "value": {
+      "state": "VERIFIED",
+      "local_inclusion": "VALID",
+      "canonical_receipt": "UNKNOWN",
+      "checked_at": "2026-12-20T00:01:00.000000Z",
+      "policy_version": "local-v1",
+      "evidence_source": "database-and-canonical-local-registry"
+    },
+    "valid": false
+  },
+  {
+    "id": "verified_valid",
+    "schema": "verification",
+    "value": {
+      "state": "VERIFIED",
+      "local_inclusion": "VALID",
+      "canonical_receipt": "VALID",
+      "checked_at": "2026-12-20T00:01:00.000000Z",
+      "policy_version": "local-v1",
+      "evidence_source": "database-and-canonical-local-registry"
+    },
+    "valid": true
+  },
+  {
+    "id": "pending_valid",
+    "schema": "verification",
+    "value": {
+      "state": "PENDING",
+      "local_inclusion": "UNKNOWN",
+      "canonical_receipt": "UNKNOWN"
+    },
+    "valid": true
+  },
+  {
+    "id": "local_valid_rejects_invalid_inclusion",
+    "schema": "verification",
+    "value": {
+      "state": "LOCAL_VALID",
+      "local_inclusion": "INVALID",
+      "canonical_receipt": "VALID",
+      "checked_at": "2026-12-20T00:01:00.000000Z",
+      "policy_version": "local-v1",
+      "evidence_source": "database-and-canonical-local-registry"
+    },
+    "valid": false
+  },
+  {
+    "id": "export_accepts_5000",
+    "schema": "export",
+    "value": {
+      "app_id": "payroll",
+      "limit": 5000
+    },
+    "valid": true
+  },
+  {
+    "id": "export_rejects_5001",
+    "schema": "export",
+    "value": {
+      "limit": 5001
+    },
+    "valid": false
+  },
+  {
+    "id": "export_rejects_pagination_cursor",
+    "schema": "export",
+    "value": {
+      "cursor": "c_opaque"
+    },
+    "valid": false
+  },
+  {
+    "id": "search_remains_capped",
+    "schema": "search",
+    "value": {
+      "limit": 201
+    },
+    "valid": false
+  },
+  {
+    "id": "grant_rejects_platform_permission",
+    "schema": "grant-create",
+    "value": {
+      "principal_id": "user-7",
+      "app_id": "payroll",
+      "permissions": [
+        "platform:admin"
+      ],
+      "reason": "fixture"
+    },
+    "valid": false
+  }
+]

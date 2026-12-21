@@ -1,0 +1,2729 @@
+{
+  "version": 1,
+  "path_parameters": {
+    "tenant_id": "tenant-a",
+    "app_id": "payroll",
+    "policy_id": "policy-a",
+    "credential_id": "svc-a",
+    "membership_id": "membership-a",
+    "event_ref": "e_vector_1",
+    "job_id": "j_recovery"
+  },
+  "flows": [
+    {
+      "id": "WF01",
+      "title": "Onboard, accept, archive, anchor and read one event",
+      "preconditions": [
+        "All guard facts are synthetic review assumptions, not runtime observations."
+      ],
+      "starting_states": {
+        "tenant": "PROVISIONING",
+        "application": "PROVISIONING",
+        "credential": "ACTIVE",
+        "session": "ACTIVE",
+        "grant": "ACTIVE",
+        "acceptance": "ABSENT",
+        "event_archive": "PENDING",
+        "manifest_archive": "WAITING_FOR_SEAL",
+        "local_evidence": "WAITING_FOR_SEQUENCE",
+        "provider": "WAITING_FOR_SEAL",
+        "provider_outcome": "PENDING",
+        "verification": "PENDING",
+        "scheduler": "READY",
+        "dispatch": "PENDING",
+        "hold": "ACTIVE"
+      },
+      "immutable_receipt": {
+        "event_ref": "e_vector_1",
+        "receipt_id": "r_flow_1",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "accepted_at": "2026-12-20T00:00:01.000000Z",
+        "acceptance": "ACCEPTED",
+        "status_url": "/v1/events/e_vector_1/status"
+      },
+      "steps": [
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants",
+          "method": "post",
+          "context": {
+            "role": "PLATFORM_ADMIN",
+            "grants": [
+              "platform:admin",
+              "tenant:lifecycle",
+              "tenant:bootstrap"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "platform-root"
+          },
+          "expected_authorized": true,
+          "status": 201,
+          "response": {
+            "tenant_id": "tenant-a",
+            "status": "PROVISIONING",
+            "version": 0
+          },
+          "request": {
+            "tenant_id": "tenant-a",
+            "reason": "Synthetic setup"
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/bootstrap-admin",
+          "method": "post",
+          "context": {
+            "role": "PLATFORM_ADMIN",
+            "grants": [
+              "platform:admin",
+              "tenant:lifecycle",
+              "tenant:bootstrap"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "platform-root"
+          },
+          "expected_authorized": true,
+          "status": 201,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "principal_id": "admin-a",
+            "expected_version": 0,
+            "reason": "Assign initial admin"
+          },
+          "satisfied_guards": [
+            "first_admin_absent",
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason"
+          ]
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/bootstrap-admin",
+          "method": "post",
+          "context": {
+            "role": "PLATFORM_ADMIN",
+            "grants": [
+              "platform:admin",
+              "tenant:lifecycle",
+              "tenant:bootstrap"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "platform-root"
+          },
+          "expected_authorized": true,
+          "status": 409,
+          "response": {
+            "type": "about:blank",
+            "title": "Administrator already assigned",
+            "status": 409,
+            "code": "BOOTSTRAP_CONFLICT",
+            "detail": "Initial administrator assignment already exists.",
+            "correlation_id": "req_fixture"
+          },
+          "request": {
+            "principal_id": "admin-a",
+            "expected_version": 0,
+            "reason": "Assign initial admin"
+          },
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason"
+          ]
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}",
+          "method": "get",
+          "context": {
+            "role": "PLATFORM_ADMIN",
+            "grants": [
+              "platform:admin",
+              "tenant:lifecycle",
+              "tenant:bootstrap"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "platform-root"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "tenant_id": "tenant-a",
+            "status": "PROVISIONING",
+            "version": 1
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/applications",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 201,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "app_id": "payroll",
+            "reason": "Synthetic app"
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/policies",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 201,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "policy_id": "policy-a",
+            "reason": "Synthetic policy",
+            "retention_days": null,
+            "expected_version": 0
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/grants",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 201,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "principal_id": "producer-a",
+            "app_id": "payroll",
+            "permissions": [
+              "event:write"
+            ],
+            "reason": "Scoped producer"
+          },
+          "satisfied_guards": [
+            "delegation_scope",
+            "no_self_escalation"
+          ],
+          "target_role": "PRODUCER"
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/memberships",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 403,
+          "request": {
+            "principal_id": "admin-a",
+            "role": "AUDITOR",
+            "reason": "Attempt own privilege expansion"
+          },
+          "response": {
+            "type": "about:blank",
+            "title": "Delegation denied",
+            "status": 403,
+            "code": "DELEGATION_DENIED",
+            "detail": "Requested delegation is not permitted.",
+            "correlation_id": "req_fixture"
+          },
+          "satisfied_guards": [
+            "delegation_scope"
+          ]
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/policies/{policy_id}/activate",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "reason": "Activate policy",
+            "expected_version": 1
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/applications/{app_id}/status",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "PROVISIONING",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "reason": "Activate app",
+            "expected_version": 1,
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "application",
+          "edge": "application.1",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "activation_ready"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/status",
+          "method": "post",
+          "context": {
+            "role": "PLATFORM_ADMIN",
+            "grants": [
+              "platform:admin",
+              "tenant:lifecycle",
+              "tenant:bootstrap"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "platform-root"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "tenant_id": "tenant-a",
+            "status": "ACTIVE",
+            "version": 2
+          },
+          "request": {
+            "reason": "Activate tenant",
+            "expected_version": 1,
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "tenant",
+          "edge": "tenant.1",
+          "owner": "PLATFORM_ADMIN",
+          "permission": "tenant:lifecycle",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "activation_ready"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "receipt_id": "r_flow_1",
+            "event_id": "evt-042",
+            "app_id": "payroll",
+            "accepted_at": "2026-12-20T00:00:01.000000Z",
+            "acceptance": "ACCEPTED",
+            "status_url": "/v1/events/e_vector_1/status"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "acceptance",
+          "edge": "acceptance.1",
+          "owner": "PRODUCER",
+          "permission": "event:write",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "acceptance": "ACCEPTED",
+            "event_archive": "PENDING",
+            "manifest_archive": "WAITING_FOR_SEAL",
+            "local_evidence": "WAITING_FOR_SEQUENCE",
+            "provider": {
+              "state": "WAITING_FOR_SEAL",
+              "outcome": "PENDING"
+            },
+            "verification": {
+              "state": "PENDING",
+              "local_inclusion": "UNKNOWN",
+              "canonical_receipt": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/proof",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "local_evidence": "WAITING_FOR_SEQUENCE",
+            "provider": {
+              "state": "WAITING_FOR_SEAL",
+              "outcome": "PENDING"
+            },
+            "verification": {
+              "state": "PENDING",
+              "local_inclusion": "UNKNOWN",
+              "canonical_receipt": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/archive",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "event_archive": "PENDING"
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "event_archive",
+          "edge": "event_archive.1",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "event_archive",
+          "edge": "event_archive.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "local_evidence",
+          "edge": "local_evidence.1",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:chain_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "next_sequence",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "local_evidence",
+          "edge": "local_evidence.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:seal_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "seal_ready",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "manifest_archive",
+          "edge": "manifest_archive.1",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:seal_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "seal_ready",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "manifest_archive",
+          "edge": "manifest_archive.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "manifest_archive",
+          "edge": "manifest_archive.3",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.1",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "seal_ready",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "saved_intent",
+            "saved_signed",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.3",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "saved_signed",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.4",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "canonical_mined",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.5",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "canonical_mined",
+            "confirmation_policy",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider_outcome",
+          "edge": "provider_outcome.2.worker",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "verification",
+          "edge": "verification.2.worker",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "external_checked",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "receipt": {
+              "event_ref": "e_vector_1",
+              "receipt_id": "r_flow_1",
+              "event_id": "evt-042",
+              "app_id": "payroll",
+              "accepted_at": "2026-12-20T00:00:01.000000Z",
+              "acceptance": "ACCEPTED",
+              "status_url": "/v1/events/e_vector_1/status"
+            },
+            "metadata": {
+              "schema_version": 1,
+              "app_id": "payroll",
+              "event_id": "evt-042",
+              "occurred_at": "2026-12-20T00:00:00.000000Z",
+              "actor": {
+                "type": "user",
+                "id": "user-7"
+              },
+              "action": "role.changed",
+              "resource": {
+                "type": "role",
+                "id": "role-2"
+              }
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "acceptance": "ACCEPTED",
+            "event_archive": "ARCHIVED",
+            "manifest_archive": "ARCHIVED",
+            "local_evidence": "SEALED",
+            "provider": {
+              "state": "CONFIRMED",
+              "outcome": "SUCCESS",
+              "last_checked_at": "2026-12-20T00:01:00.000000Z"
+            },
+            "verification": {
+              "state": "VERIFIED",
+              "local_inclusion": "VALID",
+              "canonical_receipt": "VALID",
+              "checked_at": "2026-12-20T00:01:00.000000Z",
+              "policy_version": "local-v1",
+              "evidence_source": "database-and-canonical-local-registry"
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/proof",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "version": 1,
+            "event_ref": "e_vector_1",
+            "manifest": {
+              "version": 1,
+              "installation_id": "inst-demo",
+              "tenant_id": "tenant-a",
+              "app_id": "payroll",
+              "scheme_version": 1,
+              "partition_id": 0,
+              "algorithm": "SHA-256",
+              "batch_key": "2222222222222222222222222222222222222222222222222222222222222222",
+              "start_sequence": 1,
+              "end_sequence": 1,
+              "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+              "terminal_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+              "count": 1,
+              "members": [
+                {
+                  "event_ref": "e_vector_1",
+                  "sequence": 1,
+                  "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+                  "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b"
+                }
+              ],
+              "root": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            },
+            "leaf_index": 0,
+            "tree_size": 1,
+            "siblings": []
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "receipt_id": "r_flow_1",
+            "event_id": "evt-042",
+            "app_id": "payroll",
+            "accepted_at": "2026-12-20T00:00:01.000000Z",
+            "acceptance": "ACCEPTED",
+            "status_url": "/v1/events/e_vector_1/status"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/exports",
+          "method": "post",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": "event_id,action\nevt-042,role.changed\n",
+          "request": {
+            "app_id": "payroll",
+            "limit": 5000
+          },
+          "response_media": "text/csv"
+        }
+      ]
+    },
+    {
+      "id": "WF02",
+      "title": "Conflicting retry preserves accepted data",
+      "preconditions": [
+        "All guard facts are synthetic review assumptions, not runtime observations."
+      ],
+      "starting_states": {
+        "tenant": "ACTIVE",
+        "application": "ACTIVE",
+        "credential": "ACTIVE",
+        "session": "ACTIVE",
+        "grant": "ACTIVE",
+        "acceptance": "ACCEPTED",
+        "event_archive": "PENDING",
+        "manifest_archive": "WAITING_FOR_SEAL",
+        "local_evidence": "WAITING_FOR_SEQUENCE",
+        "provider": "WAITING_FOR_SEAL",
+        "provider_outcome": "PENDING",
+        "verification": "PENDING",
+        "scheduler": "READY",
+        "dispatch": "PENDING",
+        "hold": "ACTIVE"
+      },
+      "immutable_receipt": {
+        "event_ref": "e_vector_1",
+        "receipt_id": "r_flow_1",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "accepted_at": "2026-12-20T00:00:01.000000Z",
+        "acceptance": "ACCEPTED",
+        "status_url": "/v1/events/e_vector_1/status"
+      },
+      "steps": [
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": true,
+          "status": 409,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 409,
+            "code": "EVENT_CONFLICT",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.created",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "receipt_id": "r_flow_1",
+            "event_id": "evt-042",
+            "app_id": "payroll",
+            "accepted_at": "2026-12-20T00:00:01.000000Z",
+            "acceptance": "ACCEPTED",
+            "status_url": "/v1/events/e_vector_1/status"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "acceptance": "ACCEPTED",
+            "event_archive": "PENDING",
+            "manifest_archive": "WAITING_FOR_SEAL",
+            "local_evidence": "WAITING_FOR_SEQUENCE",
+            "provider": {
+              "state": "WAITING_FOR_SEAL",
+              "outcome": "PENDING"
+            },
+            "verification": {
+              "state": "PENDING",
+              "local_inclusion": "UNKNOWN",
+              "canonical_receipt": "UNKNOWN"
+            }
+          }
+        }
+      ],
+      "accepted_input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "WF03",
+      "title": "Revoked user denied; committed service work survives",
+      "preconditions": [
+        "All guard facts are synthetic review assumptions, not runtime observations."
+      ],
+      "starting_states": {
+        "tenant": "ACTIVE",
+        "application": "ACTIVE",
+        "credential": "ACTIVE",
+        "session": "ACTIVE",
+        "grant": "ACTIVE",
+        "acceptance": "ACCEPTED",
+        "event_archive": "PENDING",
+        "manifest_archive": "WAITING_FOR_SEAL",
+        "local_evidence": "WAITING_FOR_SEQUENCE",
+        "provider": "WAITING_FOR_SEAL",
+        "provider_outcome": "PENDING",
+        "verification": "PENDING",
+        "scheduler": "READY",
+        "dispatch": "PENDING",
+        "hold": "ACTIVE"
+      },
+      "immutable_receipt": {
+        "event_ref": "e_vector_1",
+        "receipt_id": "r_flow_1",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "accepted_at": "2026-12-20T00:00:01.000000Z",
+        "acceptance": "ACCEPTED",
+        "status_url": "/v1/events/e_vector_1/status"
+      },
+      "steps": [
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/credentials/{credential_id}/revoke",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "reason": "Revoke fixture credential",
+            "expected_version": 1
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "credential",
+          "edge": "credential.1",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/admin/tenants/{tenant_id}/memberships/{membership_id}/revoke",
+          "method": "post",
+          "context": {
+            "role": "TENANT_ADMIN",
+            "grants": [
+              "tenant:admin"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "admin-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "resource_id": "resource-fixture",
+            "version": 1,
+            "audit_ref": "a_fixture"
+          },
+          "request": {
+            "reason": "Revoke human membership",
+            "expected_version": 1
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "grant",
+          "edge": "grant.1",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "session",
+          "edge": "session.1",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "REVOKED",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": false,
+          "status": 401,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 401,
+            "code": "CREDENTIAL_REVOKED",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "REVOKED",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": false,
+          "status": 401,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 401,
+            "code": "SESSION_REVOKED",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "event_archive",
+          "edge": "event_archive.1",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "event_archive",
+          "edge": "event_archive.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "expected": true
+        }
+      ],
+      "accepted_input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "WF04",
+      "title": "RPC uncertainty does not block archive",
+      "preconditions": [
+        "All guard facts are synthetic review assumptions, not runtime observations."
+      ],
+      "starting_states": {
+        "tenant": "ACTIVE",
+        "application": "ACTIVE",
+        "credential": "ACTIVE",
+        "session": "ACTIVE",
+        "grant": "ACTIVE",
+        "acceptance": "ACCEPTED",
+        "event_archive": "WRITING",
+        "manifest_archive": "WRITING",
+        "local_evidence": "SEALED",
+        "provider": "SIGNED",
+        "provider_outcome": "PENDING",
+        "verification": "PENDING",
+        "scheduler": "READY",
+        "dispatch": "PENDING",
+        "hold": "ACTIVE"
+      },
+      "immutable_receipt": {
+        "event_ref": "e_vector_1",
+        "receipt_id": "r_flow_1",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "accepted_at": "2026-12-20T00:00:01.000000Z",
+        "acceptance": "ACCEPTED",
+        "status_url": "/v1/events/e_vector_1/status"
+      },
+      "steps": [
+        {
+          "kind": "transition",
+          "machine": "event_archive",
+          "edge": "event_archive.2",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "manifest_archive",
+          "edge": "manifest_archive.3",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.6",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider_outcome",
+          "edge": "provider_outcome.1.worker",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "verification",
+          "edge": "verification.4.worker",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "observation",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "acceptance": "ACCEPTED",
+            "event_archive": "ARCHIVED",
+            "manifest_archive": "ARCHIVED",
+            "local_evidence": "SEALED",
+            "provider": {
+              "state": "RECONCILE",
+              "outcome": "UNKNOWN",
+              "reason": "RPC_TIMEOUT_AFTER_SEND",
+              "last_checked_at": "2026-12-20T00:01:00.000000Z"
+            },
+            "verification": {
+              "state": "INDETERMINATE",
+              "local_inclusion": "VALID",
+              "canonical_receipt": "UNKNOWN",
+              "checked_at": "2026-12-20T00:01:00.000000Z",
+              "policy_version": "local-v1",
+              "evidence_source": "database-and-local-rpc-observation"
+            }
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events",
+          "method": "post",
+          "context": {
+            "role": "PRODUCER",
+            "grants": [
+              "event:write"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "producer-a"
+          },
+          "expected_authorized": true,
+          "status": 202,
+          "response": {
+            "event_ref": "e_vector_1",
+            "receipt_id": "r_flow_1",
+            "event_id": "evt-042",
+            "app_id": "payroll",
+            "accepted_at": "2026-12-20T00:00:01.000000Z",
+            "acceptance": "ACCEPTED",
+            "status_url": "/v1/events/e_vector_1/status"
+          },
+          "request": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "kind": "transition",
+          "machine": "provider",
+          "edge": "provider.12",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "canonical_mined",
+            "confirmation_policy",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "provider_outcome",
+          "edge": "provider_outcome.4",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "transition",
+          "machine": "verification",
+          "edge": "verification.2.worker",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "satisfied_guards": [
+            "current_grant",
+            "writer_authority",
+            "external_checked",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "expected": true
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "event_ref": "e_vector_1",
+            "acceptance": "ACCEPTED",
+            "event_archive": "ARCHIVED",
+            "manifest_archive": "ARCHIVED",
+            "local_evidence": "SEALED",
+            "provider": {
+              "state": "CONFIRMED",
+              "outcome": "SUCCESS",
+              "last_checked_at": "2026-12-20T00:01:00.000000Z"
+            },
+            "verification": {
+              "state": "VERIFIED",
+              "local_inclusion": "VALID",
+              "canonical_receipt": "VALID",
+              "checked_at": "2026-12-20T00:01:00.000000Z",
+              "policy_version": "local-v1",
+              "evidence_source": "database-and-canonical-local-registry"
+            }
+          }
+        },
+        {
+          "kind": "branch",
+          "starting_states": {
+            "tenant": "ACTIVE",
+            "application": "ACTIVE",
+            "credential": "ACTIVE",
+            "session": "ACTIVE",
+            "grant": "ACTIVE",
+            "acceptance": "ACCEPTED",
+            "event_archive": "RETRY_DUE",
+            "manifest_archive": "RETRY_DUE",
+            "local_evidence": "SEALED",
+            "provider": "CONFIRMED",
+            "provider_outcome": "SUCCESS",
+            "verification": "VERIFIED",
+            "scheduler": "READY",
+            "dispatch": "PENDING",
+            "hold": "ACTIVE"
+          },
+          "steps": [
+            {
+              "kind": "http",
+              "route": "/v1/events/{event_ref}/status",
+              "method": "get",
+              "context": {
+                "role": "AUDITOR",
+                "grants": [
+                  "event:read",
+                  "proof:read",
+                  "event:export",
+                  "payload:read",
+                  "archive:read",
+                  "proof:verify"
+                ],
+                "credential_state": "ACTIVE",
+                "membership_current": true,
+                "authorization_version_current": true,
+                "installation_id": "inst-demo",
+                "target_installation": "inst-demo",
+                "tenant_id": "tenant-a",
+                "target_tenant": "tenant-a",
+                "app_id": "payroll",
+                "target_app": "payroll",
+                "tenant_state": "ACTIVE",
+                "app_state": "ACTIVE",
+                "committed_job": false,
+                "held": false,
+                "assigned_stage": null,
+                "job_stage": null
+              },
+              "expected_authorized": true,
+              "status": 200,
+              "response": {
+                "event_ref": "e_vector_1",
+                "acceptance": "ACCEPTED",
+                "event_archive": "RETRY_DUE",
+                "manifest_archive": "RETRY_DUE",
+                "local_evidence": "SEALED",
+                "provider": {
+                  "state": "CONFIRMED",
+                  "outcome": "SUCCESS",
+                  "last_checked_at": "2026-12-20T00:01:00.000000Z"
+                },
+                "verification": {
+                  "state": "VERIFIED",
+                  "local_inclusion": "VALID",
+                  "canonical_receipt": "VALID",
+                  "checked_at": "2026-12-20T00:01:00.000000Z",
+                  "policy_version": "local-v1",
+                  "evidence_source": "database-and-canonical-local-registry"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "accepted_input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "WF05",
+      "title": "Restore gap blocks writer and signing",
+      "preconditions": [
+        "All guard facts are synthetic review assumptions, not runtime observations."
+      ],
+      "starting_states": {
+        "tenant": "ACTIVE",
+        "application": "ACTIVE",
+        "credential": "ACTIVE",
+        "session": "ACTIVE",
+        "grant": "ACTIVE",
+        "acceptance": "ABSENT",
+        "event_archive": "PENDING",
+        "manifest_archive": "WAITING_FOR_SEAL",
+        "local_evidence": "WAITING_FOR_SEQUENCE",
+        "provider": "WAITING_FOR_SEAL",
+        "provider_outcome": "PENDING",
+        "verification": "PENDING",
+        "scheduler": "HELD",
+        "dispatch": "PENDING",
+        "hold": "ACTIVE"
+      },
+      "immutable_receipt": {
+        "event_ref": "e_vector_1",
+        "receipt_id": "r_flow_1",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "accepted_at": "2026-12-20T00:00:01.000000Z",
+        "acceptance": "ACCEPTED",
+        "status_url": "/v1/events/e_vector_1/status"
+      },
+      "steps": [
+        {
+          "kind": "http",
+          "route": "/health/ready",
+          "method": "get",
+          "context": null,
+          "expected_authorized": true,
+          "status": 503,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 503,
+            "code": "RECOVERY_NOT_READY",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/ops/jobs/{job_id}",
+          "method": "get",
+          "context": {
+            "role": "RECOVERY_OPERATOR",
+            "grants": [
+              "job:read",
+              "job:replay",
+              "job:reconcile",
+              "job:hold"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "recovery-a"
+          },
+          "expected_authorized": true,
+          "status": 200,
+          "response": {
+            "job_id": "j_recovery",
+            "stage": "RECONCILE",
+            "state": "HELD",
+            "state_version": 7,
+            "attempt_count": 0,
+            "reason": "RECOVERY_GAP"
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/ops/jobs/{job_id}/replay",
+          "method": "post",
+          "context": {
+            "role": "RECOVERY_OPERATOR",
+            "grants": [
+              "job:read",
+              "job:replay",
+              "job:reconcile",
+              "job:hold"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "recovery-a"
+          },
+          "expected_authorized": true,
+          "status": 409,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 409,
+            "code": "RECOVERY_HELD",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          },
+          "request": {
+            "reason": "Cannot replay unresolved cut",
+            "expected_version": 7
+          },
+          "assertion": "held_replay_denied"
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}/status",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": false,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": false,
+          "status": 401,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 401,
+            "code": "AUTHORIZATION_STALE",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          }
+        },
+        {
+          "kind": "http",
+          "route": "/v1/events/{event_ref}",
+          "method": "get",
+          "context": {
+            "role": "AUDITOR",
+            "grants": [
+              "event:read",
+              "proof:read",
+              "event:export",
+              "payload:read",
+              "archive:read",
+              "proof:verify"
+            ],
+            "credential_state": "ACTIVE",
+            "membership_current": true,
+            "authorization_version_current": true,
+            "installation_id": "inst-demo",
+            "target_installation": "inst-demo",
+            "tenant_id": "tenant-a",
+            "target_tenant": "tenant-a",
+            "app_id": "payroll",
+            "target_app": "payroll",
+            "tenant_state": "ACTIVE",
+            "app_state": "ACTIVE",
+            "committed_job": false,
+            "held": false,
+            "assigned_stage": null,
+            "job_stage": null,
+            "principal_id": "auditor-a"
+          },
+          "expected_authorized": true,
+          "status": 503,
+          "response": {
+            "type": "about:blank",
+            "title": "Request could not complete",
+            "status": 503,
+            "code": "RECOVERY_NOT_READY",
+            "detail": "See scoped status and retry guidance.",
+            "correlation_id": "req_fixture"
+          }
+        },
+        {
+          "kind": "recovery_gate",
+          "conditions": {
+            "old_writer_fenced": false,
+            "data_cut_reconciled": false,
+            "current_entitlements_reconciled": false,
+            "saved_transactions_accounted_for": false
+          },
+          "expected": false,
+          "result": "READ_ONLY_SIGNING_PAUSED"
+        }
+      ]
+    }
+  ],
+  "route_cases": [
+    {
+      "id": "platform_admin_page",
+      "route": "/admin",
+      "method": "get",
+      "context": {
+        "role": "PLATFORM_ADMIN",
+        "grants": [
+          "platform:admin",
+          "tenant:lifecycle",
+          "tenant:bootstrap"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "platform-root"
+      },
+      "expected": true
+    },
+    {
+      "id": "tenant_admin_page",
+      "route": "/admin",
+      "method": "get",
+      "context": {
+        "role": "TENANT_ADMIN",
+        "grants": [
+          "tenant:admin"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "admin-a"
+      },
+      "expected": true
+    },
+    {
+      "id": "producer_admin_page_denied",
+      "route": "/admin",
+      "method": "get",
+      "context": {
+        "role": "PRODUCER",
+        "grants": [
+          "event:write"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "producer-a"
+      },
+      "expected": false
+    },
+    {
+      "id": "tenant_admin_cannot_bootstrap",
+      "route": "/v1/admin/tenants/{tenant_id}/bootstrap-admin",
+      "method": "post",
+      "context": {
+        "role": "TENANT_ADMIN",
+        "grants": [
+          "tenant:admin"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "admin-a"
+      },
+      "expected": false
+    },
+    {
+      "id": "platform_foreign_installation_denied",
+      "route": "/v1/admin/tenants/{tenant_id}/bootstrap-admin",
+      "method": "post",
+      "context": {
+        "role": "PLATFORM_ADMIN",
+        "grants": [
+          "platform:admin",
+          "tenant:lifecycle",
+          "tenant:bootstrap"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-other",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "platform-root"
+      },
+      "expected": false
+    },
+    {
+      "id": "archive_without_payload_grant_denied",
+      "route": "/v1/events/{event_ref}/archive",
+      "method": "get",
+      "context": {
+        "role": "AUDITOR",
+        "grants": [
+          "archive:read"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "auditor-a"
+      },
+      "expected": false
+    },
+    {
+      "id": "auditor_logout_session_policy",
+      "route": "/logout",
+      "method": "post",
+      "context": {
+        "role": "AUDITOR",
+        "grants": [
+          "event:read",
+          "proof:read",
+          "event:export",
+          "payload:read",
+          "archive:read",
+          "proof:verify"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "auditor-a"
+      },
+      "expected": true
+    },
+    {
+      "id": "producer_logout_session_policy",
+      "route": "/logout",
+      "method": "post",
+      "context": {
+        "role": "PRODUCER",
+        "grants": [
+          "event:write"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "producer-a"
+      },
+      "expected": false
+    },
+    {
+      "id": "proof_minimal_grant",
+      "route": "/v1/events/{event_ref}/proof",
+      "method": "get",
+      "context": {
+        "role": "AUDITOR",
+        "grants": [
+          "proof:read"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "auditor-a"
+      },
+      "expected": true
+    },
+    {
+      "id": "archive_minimal_grant",
+      "route": "/v1/events/{event_ref}/archive",
+      "method": "get",
+      "context": {
+        "role": "AUDITOR",
+        "grants": [
+          "archive:read",
+          "payload:read"
+        ],
+        "credential_state": "ACTIVE",
+        "membership_current": true,
+        "authorization_version_current": true,
+        "installation_id": "inst-demo",
+        "target_installation": "inst-demo",
+        "tenant_id": "tenant-a",
+        "target_tenant": "tenant-a",
+        "app_id": "payroll",
+        "target_app": "payroll",
+        "tenant_state": "ACTIVE",
+        "app_state": "ACTIVE",
+        "committed_job": false,
+        "held": false,
+        "assigned_stage": null,
+        "job_stage": null,
+        "principal_id": "auditor-a"
+      },
+      "expected": true
+    }
+  ]
+}

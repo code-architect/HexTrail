@@ -447,6 +447,9 @@ Use a consistent RFC 9457 problem response with stable code, safe detail, correl
   },
   "verification": {
     "state": "INDETERMINATE",
+    "checked_at": "2026-12-20T00:01:00.000000Z",
+    "policy_version": "local-v1",
+    "evidence_source": "database-and-local-rpc-observation",
     "local_inclusion": "VALID",
     "canonical_receipt": "UNKNOWN"
   }

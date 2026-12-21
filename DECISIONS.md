@@ -188,6 +188,34 @@ development keys. Dependency locking and a functioning container engine still
 need M02 verification; the M00 daemon failure is an earlier observation, not a
 claim about the current Docker process. Package placement is resolved by D10.
 
+## D11 — M01.08 draft contract corrections
+
+**Decision:** Before application implementation, align the draft interfaces
+with the existing onboarding, status and retry rules. Expose a platform-only
+initial-tenant-admin bootstrap command; allow explicitly granted tenant
+administration during PROVISIONING so policy/app setup can precede activation;
+keep ordinary ingestion/reads denied until tenant and app are ACTIVE. Preserve
+tenant and installation scope checks, and the one-initial-admin invariant.
+
+Separate export selection from search pagination, require evidence metadata
+and valid components for a VERIFIED report, and make worker-owned observations,
+automatic partition holds and exhausted-lease outcomes expressible in the
+transition fixtures. Add explicit permission alternatives only where the
+existing platform and tenant administrator roles share a control-plane view.
+Default event views use a safe metadata projection; pending proof/archive
+responses return only the projection authorized by that resource's grant.
+
+**Why:** M01.08 found onboarding deadlock, unreachable platform bootstrap,
+200-row export selection despite the 5000-row contract, incomplete verification
+reports and missing worker/recovery edges. The review and regression fixtures
+are in `specs/review-m01.md` and `specs/fixtures/v1/walkthroughs.json`.
+
+**Compatibility impact:** These are corrections to draft API/role/state
+contracts before there is an application or persistent customer data. The
+accepted event envelope, tenant boundary, immutable receipt, canonicalization
+and proof v1 bytes/algorithms do not change. No frozen vector is regenerated.
+V01/V11/V26 specification checks must pass again; runtime gates remain pending.
+
 ## Scope boundaries
 
 Excluded from v1: centralized SaaS tenancy, billing, public raw logs, a

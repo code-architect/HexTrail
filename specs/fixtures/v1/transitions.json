@@ -36,7 +36,12 @@
     "privacy_safe": "No payload, credentials, signed bytes or provider internals in control audit.",
     "restore_waiting": "Recorded state before hold was WAITING_FOR_SEQUENCE; no chain entry exists.",
     "restore_chained": "Recorded state before hold was CHAINED; the original immutable link and membership remain valid.",
-    "assigned_stage": "Current service identity is authorized for exactly the loaded durable job stage."
+    "assigned_stage": "Current service identity is authorized for exactly the loaded durable job stage.",
+    "first_admin_absent": "No tenant administrator has ever been assigned; tenant is PROVISIONING in the current installation.",
+    "partition_version": "Scoped partition head version is current under lock.",
+    "evidence_gap": "Missing sequence, divergent predecessor or corrupt scoped evidence requires a partition hold.",
+    "delegation_scope": "Target principal and app belong to the current tenant; target role is trusted and grants stay within its eligibility ceiling.",
+    "no_self_escalation": "Tenant administrator cannot create a new membership, grant or credential to expand their own access."
   },
   "transactions": {
     "access": "Expected-version access mutation, session/grant invalidation, control audit and downstream intent atomically.",
@@ -586,6 +591,24 @@
             "no_legal_hold"
           ],
           "retry": "NONE"
+        },
+        {
+          "id": "event_archive.exhausted_lease",
+          "from": [
+            "WRITING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "permanent_or_exhausted"
+          ],
+          "retry": "NONE"
         }
       ],
       "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
@@ -780,6 +803,24 @@
             "no_legal_hold"
           ],
           "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.exhausted_lease",
+          "from": [
+            "WRITING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "permanent_or_exhausted"
+          ],
+          "retry": "NONE"
         }
       ],
       "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
@@ -894,6 +935,50 @@
             "logical_identity",
             "evidence_checked",
             "restore_chained"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "local_evidence.hold_chain_event",
+          "from": [
+            "WAITING_FOR_SEQUENCE",
+            "CHAINED"
+          ],
+          "to": "HELD",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:chain_event",
+          "transaction": "chain",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "assigned_stage",
+            "partition_version",
+            "evidence_gap",
+            "reason"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "local_evidence.hold_seal_batch",
+          "from": [
+            "WAITING_FOR_SEQUENCE",
+            "CHAINED"
+          ],
+          "to": "HELD",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:seal_batch",
+          "transaction": "chain",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "assigned_stage",
+            "partition_version",
+            "evidence_gap",
+            "reason"
           ],
           "retry": "NONE"
         }
@@ -1198,7 +1283,6 @@
             "writer_authority",
             "committed_subject",
             "lease",
-            "reconciled",
             "observation",
             "assigned_stage"
           ],
@@ -1298,7 +1382,6 @@
             "writer_authority",
             "committed_subject",
             "lease",
-            "reconciled",
             "observation",
             "assigned_stage"
           ],
@@ -1318,7 +1401,143 @@
             "writer_authority",
             "committed_subject",
             "lease",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.1.worker",
+          "from": [
+            "PENDING"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.2.worker",
+          "from": [
+            "PENDING"
+          ],
+          "to": "SUCCESS",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
             "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.3.worker",
+          "from": [
+            "PENDING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.4.worker",
+          "from": [
+            "UNKNOWN"
+          ],
+          "to": "SUCCESS",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.5.worker",
+          "from": [
+            "UNKNOWN"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.6.worker",
+          "from": [
+            "SUCCESS"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.7.worker",
+          "from": [
+            "FAILED"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
             "observation",
             "assigned_stage"
           ],
@@ -1437,6 +1656,121 @@
             "current_grant",
             "writer_authority",
             "expiry_authorized"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.1.worker",
+          "from": [
+            "PENDING",
+            "VERIFIED",
+            "MISMATCH",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "LOCAL_VALID",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "evidence_checked",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.2.worker",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "MISMATCH",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "VERIFIED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "external_checked",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.3.worker",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "MISMATCH",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "evidence_checked",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.4.worker",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "MISMATCH",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "INDETERMINATE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "observation",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.5.worker",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "MISMATCH",
+            "INDETERMINATE"
+          ],
+          "to": "EVIDENCE_EXPIRED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expiry_authorized",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
           ],
           "retry": "OBSERVE_AGAIN"
         }
@@ -1627,6 +1961,24 @@
             "no_security_hold"
           ],
           "retry": "EXPLICIT_REPLAY"
+        },
+        {
+          "id": "scheduler.exhausted_lease",
+          "from": [
+            "LEASED"
+          ],
+          "to": "PARKED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "permanent_or_exhausted"
+          ],
+          "retry": "NONE"
         }
       ],
       "terminal_condition": "DONE is terminal for this logical stage. PARKED exhausts the current execution generation; explicit reasoned replay may create a new generation for unfinished work only."

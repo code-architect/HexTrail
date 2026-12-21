@@ -3,7 +3,7 @@
 M01.03 defines proposed interfaces, not a running API. `openapi.yaml` is
 OpenAPI 3.1, with JSON Schema 2020-12 files under `schemas/v1/`. The schemas
 apply to JSON data after strict decoding. Run `python scripts/check_contracts.py`
-from the root with PyYAML, jsonschema, referencing and rfc8785 available. M02 must lock
+from the root with the tools in `review-requirements.txt` available. M02 must lock
 these development dependencies. This check validates schemas, fixture outcomes,
 local references, operation IDs and path parameters; it does not exercise HTTP,
 authorization, persistence or live provider evidence verification. Frozen
@@ -19,12 +19,16 @@ selected components, deferred optional profiles and qualification status.
 versioned specifications for the future local runner, not application settings
 or measurements. Service targets remain unset pending D07 measurement/approval.
 
+The [M01.08 review](review-m01.md) records corrected interfaces, all five
+walkthroughs and the M01 specification gate. The [coverage map](coverage-map.json)
+binds real check entry points and keeps unimplemented runtime cases pending.
+
 ## Frozen canonicalization and proofs (M01.05)
 
 The normative local profile is in [canonicalization-v1.md](canonicalization-v1.md)
 and [proof-v1.md](proof-v1.md). The frozen values are under `fixtures/v1/vectors/`.
 Install the additional dependency into your active development environment with
-`python -m pip install -r specs/vector-requirements.txt`, then run:
+`python -m pip install -r specs/review-requirements.txt`, then run:
 
 ```powershell
 python scripts/check_contracts.py
@@ -41,14 +45,17 @@ requires review of compatibility, not regeneration to make a failing test pass.
 ## Identity and data exposure
 
 Bearer tokens identify service or human API principals. Every operation checks
-current grants and its `x-required-permissions`; these permissions are enforced
+current grants and its `x-required-permissions` conjunction or explicit
+`x-permission-alternatives` (OR of conjunctions); these expressions are mutually
+exclusive. Permissions and `x-required-guards` are enforced
 by the application, not by an OAuth scope declaration. Tenant scope comes from
 the authenticated context. Tenant path parameters and optional envelope tenant
 are assertions to validate. A platform administrator has no implicit event,
 payload, archive or export access. Tenant lifecycle operations require the
 installation role; tenant administrators manage only their own apps and grants.
 
-Default event projections contain event reference and receipt. The optional
+Default event projections contain event reference, receipt and safe metadata
+(app/event/time/action, optional actor/resource under field policy). The optional
 `event` field in `event-view` requires the separate `payload:read` grant.
 Credential tokens are returned only once by authorized creation/rotation and
 must never appear in list results, logs or audit summaries. Job inspection
@@ -74,7 +81,8 @@ The browser route permissions match the corresponding REST operations.
   commit. Do not mutate accepted bytes for display redaction.
 - Search defaults to 50 and caps at 200 rows, at most 31 days per query.
   Validate time order and bind the opaque 15-minute cursor to scope, filters and
-  ordering. Export uses the same filters but supports at most 5000 rows and
+  ordering. Export has its own schema, reuses filters without a page cursor,
+  and supports at most 5000 rows and
   10 MiB, with audited authorization before bytes and formula-safe CSV cells.
 - Acceptance and retry return the same stored receipt after commit. Enforce the
   case-sensitive tenant/app/event tuple and compare complete canonical content.
@@ -88,8 +96,10 @@ The browser route permissions match the corresponding REST operations.
   Proof leaf index must be less than tree size; membership, heads, sibling sides,
   levels, root and digest require independent verification. The zero-filled
   manifest/proof fixtures exercise structure only. M01.05 owns reference vectors.
-- Pending proof retrieval returns 202 with a status document; pending status
-  retrieval itself returns 200. Provider observations are outside immutable
+- Pending proof/archive retrieval returns 202 with only its resource's status
+  projection (`proof-status.json` / `archive-status.json`); event-status retrieval
+  itself returns 200 under event:read. A narrow resource grant does not release
+  another projection. Provider observations are outside immutable
   manifests. A successful schema check never establishes valid evidence.
 - Mutating admin endpoints require a reason and an expected version where a
   resource already exists. Allowed lifecycle transitions and legal holds are
@@ -135,6 +145,9 @@ walkthrough gate.
   those declared facts; it does not obtain or verify real identity or leases.
 
 Runtime roles distinguish relay, scheduler, stage worker and policy worker.
+Explicit tenant administration during PROVISIONING completes policy/app setup
+before platform activation; ordinary ingestion/reads require active tenant/app.
+Only platform authority may perform the initial-admin bootstrap command.
 A stage worker needs its stage permission and, for generic claim/completion,
 `job:execute`, with an independently checked assigned stage matching the durable
 job. Recovery permissions are separate from tenant administration. A suspended

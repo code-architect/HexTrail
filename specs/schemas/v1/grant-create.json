@@ -19,9 +19,19 @@
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1,
-        "maxLength": 128,
-        "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+        "enum": [
+          "archive:read",
+          "event:export",
+          "event:read",
+          "event:write",
+          "job:hold",
+          "job:read",
+          "job:reconcile",
+          "job:replay",
+          "payload:read",
+          "proof:read",
+          "proof:verify"
+        ]
       },
       "minItems": 1,
       "uniqueItems": true
@@ -39,5 +49,6 @@
     "permissions",
     "reason"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Also validate current delegation authority, target role eligibility and app scope; enum membership alone never authorizes a grant."
 }

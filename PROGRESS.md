@@ -2,9 +2,10 @@
 
 ## Current position
 
-M00 is verified. M01.01–M01.07 are complete; next task: **M01.08**, check
-examples against schemas and route/role tables, walk the required success,
-failure and recovery flows, and record corrections before application code.
+M00 is verified. **M01 is VERIFIED at specification level**: M01.01–M01.08
+complete; V01/V11/V26 specification checks pass. Next task: **M02.01**,
+qualify selected dependency/image lifecycle, licensing and platform compatibility
+and establish a reproducible lock before application scaffolding.
 No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
@@ -47,7 +48,7 @@ Result: M00.01–M00.05 complete; current inventory supports the checkpoint.
 M02 runtime limitation is recorded, not treated as an M00 failure. No tests
 were expected or run for this read-only inventory milestone.
 
-## M01 · Make requirements executable — IN_PROGRESS
+## M01 · Make requirements executable — VERIFIED (specification only)
 
 ### M01.01 — Requirements scenarios and ownership — VERIFIED
 
@@ -249,6 +250,72 @@ were expected or run for this read-only inventory milestone.
   DR gap against the full schema/route/permission/state contracts. The M01 gate
   remains open until that walkthrough and its corrections are complete.
 
+### M01.08 — Contract and five-flow review — VERIFIED (specification)
+
+- Owner: Codex; checkpoint 2026-12-21T09:23:42Z; branch `master`, base
+  `0e49e12`. Worktree was clean at task start. No application, migrations,
+  container service, live signer or recovery deployment was created.
+- Added `specs/review-m01.md`, five machine-readable walkthroughs and targeted
+  review cases. Reviewed success, conflicting retry, revoked user, failed
+  destination and DR gap against schemas, route permissions and state edges.
+  Synthetic guard/context facts are assumptions, not observed runtime effects.
+- Recorded D11 before interface corrections: platform initial-admin bootstrap;
+  own-tenant provisioning administration; explicit control-view permission OR;
+  separate 5000-row export selector; honest checked verification reports;
+  safe default event metadata; delegated role ceilings/no self-escalation;
+  service observations, partition holds and exhausted-lease outcomes;
+  bounded list parameters; grant-specific pending proof/archive projections.
+- Updated root worked status examples, permission/lifecycle fixtures and
+  OpenAPI. Earlier edge IDs and historical evidence remain. Event envelope,
+  immutable receipt, canonical/proof construction and all frozen vector files
+  are unchanged; `git diff --name-only -- specs/fixtures/v1/vectors` is empty.
+- Added `scripts/check_review.py` and integrated full OpenAPI 3.1 validation,
+  declared walkthrough checking, negative regressions, documentation examples
+  and coverage binding. Gate conditions in the existing checker now use
+  explicit checks rather than assertions that Python optimization can disable.
+- Added `specs/coverage-map.json`: all 14 requirement rows/priorities/full
+  V-case families match PLANS.md, actual static check callables/Node command
+  exist, runtime test names remain empty/NOT_IMPLEMENTED. Corrected incomplete
+  case-family references in REQUIREMENTS.md. M02 must create/register real
+  suites rather than counting these declarations as runtime passes.
+- Updated README.md, TESTING.md and specs instructions with actual offline
+  check entry points and `specs/review-requirements.txt`. Review dependencies
+  are pinned direct tools; full transitive/platform/runtime locking is M02.
+- Commands/results (all final exit 0): `python scripts/check_contracts.py`:
+  33 schemas, 42 operations, 16 existing schema fixtures, 10 roles, 15 machines,
+  40 authorization cases, 152 transition cases; 12 canonical cases, 7 trees /
+  batch cases and 27 rejection cases; full OpenAPI 3.1; five flows / 68 steps,
+  10 schema regressions, 10 route-role cases and six root JSON examples.
+  `node scripts/generate_vectors.mjs --check`: independent values match.
+  Inline Python documentation review: 27 local links valid.
+  `git diff --check`: clean (Git reports normal LF/CRLF notices).
+- Tool environment: Python 3.13; rfc8785 0.1.4 from ignored M01.05 target;
+  openapi-spec-validator 0.7.2 installed with
+  `python -m pip install --target artifacts/m01-08/python-tools openapi-spec-validator==0.7.2`.
+  Final checks used `$env:PYTHONPATH = @((Resolve-Path
+  artifacts/m01-08/python-tools).Path, (Resolve-Path
+  artifacts/m01-05/python-tools).Path) -join [IO.Path]::PathSeparator`.
+  Exact observed package versions are in `artifacts/m01-08/versions.txt`.
+- Failure evidence/repairs: baseline legacy checks passed; pre-correction
+  regressions exited 1 for four permissive schema cases (retained in
+  `before-corrections.txt`). The validator shortcut initially failed local-ref
+  resolution; the explicit validator class/base URI passed. Fixture assembly
+  initially failed on Windows default decoding; explicit UTF-8 repaired it.
+  Coverage initially failed on FR-02's omitted intermediate range IDs; Unicode
+  range expansion repaired it. No failing check was waived or treated as pass.
+- Sanitized evidence under ignored `artifacts/m01-08/`: baseline-contracts.txt,
+  before-corrections.txt, final-contracts.txt, final-node.txt, versions.txt.
+  Review report documents corrections C01–C11 and their runtime follow-through.
+- M01 gate disposition: V01/V11/V26 **PASS for specification only**. Earlier
+  M00/M01 checklist status is synchronized with the verified ledger. Actual
+  HTTP scope enforcement, revocation races, SQL atomicity, destination replay,
+  CSV/client behavior, load and recovery/fencing remain unrun at M03–M15 gates.
+  No production qualification or full OpenAPI implementation is claimed.
+- Next exact task: M02.01; read PLANS.md M02, the local support matrix and
+  D02/D10/D11; inspect current tools/engine and verify exact supported versions,
+  licenses, platform compatibility and lock/install procedure. Stop at the
+  authorized task/milestone boundary and preserve existing local state.
+
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
 threat model, decision log.
@@ -269,8 +336,7 @@ their recorded gates; none blocks the selected synthetic local work.
 
 ## Working tree
 
-M01.07 updates decision/path documentation and adds local selection/workload
-fixture specifications and a support matrix. Existing API/role/proof fixtures,
-application source and migrations were not changed.
-An unrelated README.md link correction appeared during the task and was
-preserved without editing it.
+M01.08 updates draft response/role/state contracts and review tooling/docs;
+adds walkthrough/regression fixtures, the coverage map and direct review-tool
+requirements. Frozen vector fixtures, application source and migrations are
+unchanged. No unrelated edits were present at task start.

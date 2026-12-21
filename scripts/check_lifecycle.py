@@ -48,6 +48,10 @@ def authorization_allowed(matrix: dict[str, Any], case: dict[str, Any]) -> bool:
         return True
     if case["tenant_state"] == "SUSPENDED" and role == "RECOVERY_OPERATOR":
         return True
+    if role == "TENANT_ADMIN" and permission == "tenant:admin":
+        return case["tenant_state"] in {"PROVISIONING", "ACTIVE"}
+    if scope == "TENANT_APP" and case["app_state"] != "ACTIVE":
+        return role == "RECOVERY_OPERATOR" and case["tenant_state"] == "ACTIVE"
     return case["tenant_state"] == "ACTIVE"
 
 
@@ -78,7 +82,14 @@ def check_lifecycle(specs: Path, api: dict[str, Any]) -> tuple[int, int, int, in
         for method, operation in item.items():
             if method not in {"get", "post", "put", "patch", "delete"}:
                 continue
-            for permission in operation["x-required-permissions"]:
+            require(set(operation.get("x-required-guards", [])).issubset(lifecycle["guards"]), "Unknown API guard")
+            alternatives = operation.get("x-permission-alternatives", [])
+            require(not (alternatives and operation["x-required-permissions"]), "Ambiguous permission expression")
+            permissions = set(operation["x-required-permissions"])
+            for group in alternatives:
+                require(bool(group), "Empty permission alternative")
+                permissions.update(group)
+            for permission in permissions:
                 require(permission in matrix["permissions"], f"Uncatalogued API permission: {permission}")
                 require(matrix["permissions"][permission]["api"], f"Internal permission exposed: {permission}")
                 require(any(permission in eligible(matrix, role) for role in matrix["roles"]), "Unowned permission")

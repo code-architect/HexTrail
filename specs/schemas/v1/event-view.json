@@ -14,11 +14,15 @@
     },
     "event": {
       "$ref": "event.json"
+    },
+    "metadata": {
+      "$ref": "event-metadata.json"
     }
   },
   "required": [
     "event_ref",
-    "receipt"
+    "receipt",
+    "metadata"
   ],
   "additionalProperties": false
 }

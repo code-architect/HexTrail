@@ -110,7 +110,7 @@
     },
     "tenant:bootstrap": {
       "scope": "INSTALLATION",
-      "api": false
+      "api": true
     },
     "tenant:admin": {
       "scope": "TENANT",
@@ -206,5 +206,6 @@
     }
   },
   "worker_rule": "Use trusted durable job scope and service identity, never message-supplied tenant or the original user credential. At most one assigned stage; committed work may continue for suspended tenants unless held.",
-  "retention_rule": "POLICY_WORKER is disabled in the local profile; expiration requires an explicit authorized lifecycle action and cannot bypass any legal hold."
+  "retention_rule": "POLICY_WORKER is disabled in the local profile; expiration requires an explicit authorized lifecycle action and cannot bypass any legal hold.",
+  "provisioning_rule": "Explicit tenant:admin grants permit own-tenant setup during PROVISIONING; event reads/writes still require ACTIVE tenant/app. Platform bootstrap is scoped to its installation, requires expected version and no prior tenant administrator."
 }

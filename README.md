@@ -47,6 +47,11 @@ Some documents may not yet exist in the repository. Check the project status bef
 
 ## Getting started
 
+M01 provides the specification contracts and reference vectors. Follow
+[TESTING.md](TESTING.md) to check schemas, declared flows and independent
+calculations. The application stack will be implemented and qualified in M02
+onward; actual milestone results are recorded in PROGRESS.md.
+
 
 ## Security and data
 

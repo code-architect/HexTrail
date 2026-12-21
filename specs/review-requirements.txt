@@ -1,0 +1,6 @@
+# Additional specification review tools; M02 will produce the complete lock.
+-r vector-requirements.txt
+PyYAML==6.0.5
+jsonschema==4.26.0
+referencing==0.36.2
+openapi-spec-validator==0.7.2

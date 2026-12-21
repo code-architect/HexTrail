@@ -9,8 +9,9 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
-from check_lifecycle import check_lifecycle
+from check_lifecycle import check_lifecycle, require
 from check_vectors import check_vectors
+from check_review import ContractReview
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "specs"
@@ -69,14 +70,14 @@ def main() -> None:
     for route, item in api["paths"].items():
         parameters = item.get("parameters", [])
         declared = {p["name"] for p in parameters if p["in"] == "path" and p["required"]}
-        assert declared == set(re.findall(r"\{(.*?)\}", route)), route
+        require(declared == set(re.findall(r"\{(.*?)\}", route)), "Path parameters: " + route)
         for method, operation in item.items():
             if method not in {"get", "post", "put", "patch", "delete"}:
                 continue
             identifier = operation["operationId"]
-            assert identifier not in operation_ids, identifier
+            require(identifier not in operation_ids, "Duplicate operation: " + identifier)
             operation_ids.add(identifier)
-            assert "security" in operation and operation["responses"], identifier
+            require("security" in operation and bool(operation["responses"]), identifier)
     cases = read_json(SPECS / "fixtures/v1/cases.json")
     for case in cases:
         path = SPECS / "fixtures/v1" / case["file"]
@@ -91,11 +92,13 @@ def main() -> None:
             {"$ref": schema_path.as_uri()}, registry=registry,
             format_checker=FormatChecker(),
         )
-        assert validator.is_valid(read_json(path)) == case["schema_valid"], case["file"]
+        require(validator.is_valid(read_json(path)) == case["schema_valid"], case["file"])
     roles, machines, auth_cases, transition_cases = check_lifecycle(SPECS, api)
     canonical_cases, tree_cases, rejected_cases = check_vectors()
-    print(f"PASS: {len(documents)} schemas, {len(operation_ids)} operations, {len(cases)} fixtures; {roles} roles, {machines} state machines, {auth_cases} authorization cases, {transition_cases} transition cases; runtime authorization and evidence checks not run.")
+    flows, flow_steps, review_cases, doc_examples = ContractReview(SPECS, api, registry).run()
+    print(f"PASS: {len(documents)} schemas, {len(operation_ids)} operations, {len(cases)} fixtures; {roles} roles, {machines} state machines, {auth_cases} authorization cases, {transition_cases} transition cases; runtime authorization/persistence/destination checks not run.")
     print(f"PASS: independent Python vector check: {canonical_cases} canonical cases, {tree_cases} tree/batch cases, {rejected_cases} rejected inputs/proofs; live provider verification not run.")
+    print(f"PASS: OpenAPI 3.1; {flows} declared flows / {flow_steps} steps; {review_cases} contract regressions; {doc_examples} documentation examples. No application or recovery drill executed.")
 
 
 if __name__ == "__main__":

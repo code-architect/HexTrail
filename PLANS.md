@@ -244,6 +244,9 @@ Use a consistent RFC 9457 problem response with stable code, safe detail, correl
   },
   "verification": {
     "state": "INDETERMINATE",
+    "checked_at": "2026-12-20T00:01:00.000000Z",
+    "policy_version": "local-v1",
+    "evidence_source": "database-and-local-rpc-observation",
     "local_inclusion": "VALID",
     "canonical_receipt": "UNKNOWN"
   }
@@ -373,11 +376,11 @@ Every task ID is a resumable unit. Implement its tests with it. The named files 
 
 **Inputs** — The owner's intended checkout. **Produces** — A safe inventory and a resume point.
 
-- [ ] **M00.01** Confirm the root in PowerShell. Inspect `Get-Location`, `Get-ChildItem -Force`, `git rev-parse --show-toplevel`, `git status --short --branch` and `git diff --stat`. Inspect staged changes too. Check for an unborn branch before requesting log history. Do not print secrets or unredacted remote URLs.
-- [ ] **M00.02** Inventory the project guidance, source, compose definitions, tests, migration history, CI and existing agent configuration. Note intentional removals. If the folder is genuinely new, initialize only the intended directory when requested. Never reset the old project to match this plan.
-- [ ] **M00.03** Check installed Git, WSL, Docker client/server, Compose and the chosen coding tool. Record OS, CPU architecture, RAM and free disk for the test profile. A host Python installation is optional when tooling runs in containers.
-- [ ] **M00.04** Preserve working guidance. Add missing concise guidance, ignore rules and progress tracking when in scope. Ignore secrets, credentials, backups, local state, test outputs and editor caches. Track the sanitized example configuration. Keep one plan at the root.
-- [ ] **M00.05** Compare existing M00 evidence to this checklist. Mark it verified only if current inspection supports it. List missing prerequisites for M01 or M02 without creating an application during inventory.
+- [x] **M00.01** Confirm the root in PowerShell. Inspect `Get-Location`, `Get-ChildItem -Force`, `git rev-parse --show-toplevel`, `git status --short --branch` and `git diff --stat`. Inspect staged changes too. Check for an unborn branch before requesting log history. Do not print secrets or unredacted remote URLs.
+- [x] **M00.02** Inventory the project guidance, source, compose definitions, tests, migration history, CI and existing agent configuration. Note intentional removals. If the folder is genuinely new, initialize only the intended directory when requested. Never reset the old project to match this plan.
+- [x] **M00.03** Check installed Git, WSL, Docker client/server, Compose and the chosen coding tool. Record OS, CPU architecture, RAM and free disk for the test profile. A host Python installation is optional when tooling runs in containers.
+- [x] **M00.04** Preserve working guidance. Add missing concise guidance, ignore rules and progress tracking when in scope. Ignore secrets, credentials, backups, local state, test outputs and editor caches. Track the sanitized example configuration. Keep one plan at the root.
+- [x] **M00.05** Compare existing M00 evidence to this checklist. Mark it verified only if current inspection supports it. List missing prerequisites for M01 or M02 without creating an application during inventory.
 
 **Gate** — V01. Provide the current tree summary and first unfinished task. **Recovery** — If the directory is wrong, leave it untouched. If only Docker is unavailable, finish the document work and flag M02 runtime verification.
 
@@ -387,14 +390,14 @@ Every task ID is a resumable unit. Implement its tests with it. The named files 
 
 **Inputs** — M00, review draft PRD and the six diagrams or the resolutions in section 3. **Produces** — A small set of versioned contracts that later implementations and tests share.
 
-- [ ] **M01.01** Put FR-01–FR-14 and their priorities in `REQUIREMENTS.md`. Give each a user scenario, failure scenario, acceptance check and test owner. Preserve open decisions. Map the rows in section 9 to actual test names as they are built.
-- [ ] **M01.02** Update `ARCHITECTURE.md` with module boundaries, the chosen storage and emulator, trust boundaries, transaction table, runtime adapters and recovery sources. Draw three focused views covering acceptance, background processing and recovery authority. Show the independent payload path.
-- [ ] **M01.03** Write `specs/openapi.yaml` and versioned event, receipt, error, job, manifest and proof schemas. Enumerate all verbs, identity requirements, statuses, response redaction and idempotency semantics. Add valid, invalid, cross-tenant and incompatible fixtures. Record version compatibility rules.
-- [ ] **M01.04** Write the role/permission matrix and state transitions in machine-readable fixtures. Specify legal predecessors, transition owner, authorization, transaction, permitted retries and terminal conditions. Include expired, suspended, unknown, held and reorged states.
-- [ ] **M01.05** Freeze canonicalization v1, proof v1 and the vector in 4.6. Add expected values for key reordering, equivalent offsets, Unicode, odd and even trees, multiple batches and altered content. Use an independent implementation or established reference for expected outputs.
-- [ ] **M01.06** Threat-model producer, browser, operator, queue, database, archive, signer, external RPC, recovery site and build chain. Describe who could lie, read, modify or delete data, which protections apply before and after anchoring, and how each harmful outcome will be detected.
-- [ ] **M01.07** Establish the decision log below, selected profiles, local performance fixture and support matrix. Document approved values versus local defaults. Verify that no unresolved production choice blocks safe local work.
-- [ ] **M01.08** Check the examples against schemas and route/role tables. Review the complete flow for one successful event, conflicting retry, revoked user, failed destination and DR gap. Record inconsistencies as corrections before coding the affected interface.
+- [x] **M01.01** Put FR-01–FR-14 and their priorities in `REQUIREMENTS.md`. Give each a user scenario, failure scenario, acceptance check and test owner. Preserve open decisions. Map the rows in section 9 to actual test names as they are built.
+- [x] **M01.02** Update `ARCHITECTURE.md` with module boundaries, the chosen storage and emulator, trust boundaries, transaction table, runtime adapters and recovery sources. Draw three focused views covering acceptance, background processing and recovery authority. Show the independent payload path.
+- [x] **M01.03** Write `specs/openapi.yaml` and versioned event, receipt, error, job, manifest and proof schemas. Enumerate all verbs, identity requirements, statuses, response redaction and idempotency semantics. Add valid, invalid, cross-tenant and incompatible fixtures. Record version compatibility rules.
+- [x] **M01.04** Write the role/permission matrix and state transitions in machine-readable fixtures. Specify legal predecessors, transition owner, authorization, transaction, permitted retries and terminal conditions. Include expired, suspended, unknown, held and reorged states.
+- [x] **M01.05** Freeze canonicalization v1, proof v1 and the vector in 4.6. Add expected values for key reordering, equivalent offsets, Unicode, odd and even trees, multiple batches and altered content. Use an independent implementation or established reference for expected outputs.
+- [x] **M01.06** Threat-model producer, browser, operator, queue, database, archive, signer, external RPC, recovery site and build chain. Describe who could lie, read, modify or delete data, which protections apply before and after anchoring, and how each harmful outcome will be detected.
+- [x] **M01.07** Establish the decision log below, selected profiles, local performance fixture and support matrix. Document approved values versus local defaults. Verify that no unresolved production choice blocks safe local work.
+- [x] **M01.08** Check the examples against schemas and route/role tables. Review the complete flow for one successful event, conflicting retry, revoked user, failed destination and DR gap. Record inconsistencies as corrections before coding the affected interface.
 
 | Decision | Local default or deliverable | Decision required before |
 |---|---|---|

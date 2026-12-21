@@ -22,7 +22,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "producer_search_denied",
@@ -45,7 +46,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "auditor_search",
@@ -68,7 +70,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "auditor_no_export_grant",
@@ -89,7 +92,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "auditor_explicit_export",
@@ -112,7 +116,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "auditor_payload_no_grant",
@@ -133,7 +138,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "platform_no_payload",
@@ -156,7 +162,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "tenant_admin_no_payload",
@@ -179,7 +186,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "tenant_admin_no_platform",
@@ -202,7 +210,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "cross_tenant_read",
@@ -225,7 +234,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "cross_app_read",
@@ -248,7 +258,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "missing_tenant",
@@ -271,7 +282,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "missing_app",
@@ -294,7 +306,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "expired_credential",
@@ -317,7 +330,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "revoked_credential",
@@ -340,7 +354,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "suspended_producer",
@@ -363,7 +378,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "suspended_auditor",
@@ -386,7 +402,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "unknown_permission",
@@ -409,7 +426,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "unknown_role",
@@ -432,7 +450,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "platform_lifecycle",
@@ -455,7 +474,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "recovery_replay",
@@ -478,7 +498,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "suspended_recovery",
@@ -501,7 +522,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "recovery_no_grant",
@@ -522,7 +544,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "suspended_committed_archive",
@@ -545,7 +568,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "worker_message_scope_forged",
@@ -568,7 +592,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "held_worker",
@@ -591,7 +616,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "wrong_worker_stage",
@@ -614,7 +640,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "worker_uncommitted",
@@ -637,7 +664,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "local_retention_disabled",
@@ -660,7 +688,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "cross_installation",
@@ -683,7 +712,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-other",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "revoked_membership",
@@ -706,7 +736,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": false,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "stale_authorization_version",
@@ -729,7 +760,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": false
+      "authorization_version_current": false,
+      "app_state": "ACTIVE"
     },
     {
       "id": "tenant_admin_without_app",
@@ -752,7 +784,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "suspended_tenant_admin",
@@ -775,7 +808,8 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
     },
     {
       "id": "cross_tenant_admin",
@@ -798,7 +832,128 @@
       "installation_id": "inst-demo",
       "target_installation": "inst-demo",
       "membership_current": true,
-      "authorization_version_current": true
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
+    },
+    {
+      "id": "provisioning_tenant_admin",
+      "role": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "grants": [
+        "tenant:admin"
+      ],
+      "credential_state": "ACTIVE",
+      "tenant_state": "PROVISIONING",
+      "tenant_id": "tenant-a",
+      "app_id": null,
+      "target_tenant": "tenant-a",
+      "target_app": null,
+      "committed_job": false,
+      "held": false,
+      "assigned_stage": null,
+      "job_stage": null,
+      "expected": true,
+      "installation_id": "inst-demo",
+      "target_installation": "inst-demo",
+      "membership_current": true,
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
+    },
+    {
+      "id": "provisioning_producer_denied",
+      "role": "PRODUCER",
+      "permission": "event:write",
+      "grants": [
+        "event:write"
+      ],
+      "credential_state": "ACTIVE",
+      "tenant_state": "PROVISIONING",
+      "tenant_id": "tenant-a",
+      "app_id": "payroll",
+      "target_tenant": "tenant-a",
+      "target_app": "payroll",
+      "committed_job": false,
+      "held": false,
+      "assigned_stage": null,
+      "job_stage": null,
+      "expected": false,
+      "installation_id": "inst-demo",
+      "target_installation": "inst-demo",
+      "membership_current": true,
+      "authorization_version_current": true,
+      "app_state": "ACTIVE"
+    },
+    {
+      "id": "suspended_app_producer_denied",
+      "role": "PRODUCER",
+      "permission": "event:write",
+      "grants": [
+        "event:write"
+      ],
+      "credential_state": "ACTIVE",
+      "tenant_state": "ACTIVE",
+      "tenant_id": "tenant-a",
+      "app_id": "payroll",
+      "target_tenant": "tenant-a",
+      "target_app": "payroll",
+      "committed_job": false,
+      "held": false,
+      "assigned_stage": null,
+      "job_stage": null,
+      "expected": false,
+      "installation_id": "inst-demo",
+      "target_installation": "inst-demo",
+      "membership_current": true,
+      "authorization_version_current": true,
+      "app_state": "SUSPENDED"
+    },
+    {
+      "id": "suspended_app_auditor_denied",
+      "role": "AUDITOR",
+      "permission": "event:read",
+      "grants": [
+        "event:read"
+      ],
+      "credential_state": "ACTIVE",
+      "tenant_state": "ACTIVE",
+      "tenant_id": "tenant-a",
+      "app_id": "payroll",
+      "target_tenant": "tenant-a",
+      "target_app": "payroll",
+      "committed_job": false,
+      "held": false,
+      "assigned_stage": null,
+      "job_stage": null,
+      "expected": false,
+      "installation_id": "inst-demo",
+      "target_installation": "inst-demo",
+      "membership_current": true,
+      "authorization_version_current": true,
+      "app_state": "SUSPENDED"
+    },
+    {
+      "id": "suspended_app_recovery_allowed",
+      "role": "RECOVERY_OPERATOR",
+      "permission": "job:read",
+      "grants": [
+        "job:read"
+      ],
+      "credential_state": "ACTIVE",
+      "tenant_state": "ACTIVE",
+      "tenant_id": "tenant-a",
+      "app_id": "payroll",
+      "target_tenant": "tenant-a",
+      "target_app": "payroll",
+      "committed_job": false,
+      "held": false,
+      "assigned_stage": null,
+      "job_stage": null,
+      "expected": true,
+      "installation_id": "inst-demo",
+      "target_installation": "inst-demo",
+      "membership_current": true,
+      "authorization_version_current": true,
+      "app_state": "SUSPENDED"
     }
   ]
 }
