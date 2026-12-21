@@ -2,8 +2,8 @@
 
 ## Current position
 
-M00 is verified. M01.01–M01.04 are complete; next task: **M01.05**, freeze
-canonicalization v1, proof v1 and independently checked reference vectors.
+M00 is verified. M01.01–M01.05 are complete; next task: **M01.06**, document
+the threat model across producers, users, operators, providers and recovery.
 No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
@@ -126,6 +126,48 @@ were expected or run for this read-only inventory milestone.
 - Next exact task: M01.05; read PLANS.md sections 4.2/4.6 and the V11/V26
   contracts, then freeze reference fixtures using independent expected values.
 
+### M01.05 — Frozen canonicalization and proof vectors — VERIFIED (specification)
+
+- Owner: Codex; checkpoint 2026-12-21T08:28:04Z; branch `master`, base
+  `ef3905a`. Worktree was clean before this task. D04 / PLANS.md 4.2 and 4.6
+  are preserved; no tenant, envelope or proof behavior change was introduced.
+- Added `specs/canonicalization-v1.md`, `specs/proof-v1.md` and frozen vectors
+  under `specs/fixtures/v1/vectors/`. Added LF attributes to preserve exact
+  fixture bytes on Windows. The canonical reference is exactly 257 bytes with
+  no trailing newline and matches all four published plan digest values.
+- `scripts/generate_vectors.mjs` produces the expected values using standard
+  Node crypto and ECMAScript serialization with explicit UTF-16 key sorting.
+  `scripts/check_vectors.py` independently recomputes using rfc8785 0.1.4 and
+  hashlib. The checker never regenerates expected output. The Node `--check`
+  mode compares all frozen files without writing them.
+- Added schema-valid five-event manifest and odd-last-leaf inclusion fixtures,
+  registered with the existing contract checks. Canonical manifest digest is
+  frozen separately. The earlier zero-filled fixtures remain structural only.
+- V11/V26 specification evidence: 12 canonical cases cover reordered keys,
+  equivalent offsets, Unicode/UTF-16 sorting, escaping, integer boundaries,
+  fractional time and altered content. Seven tree/batch cases cover sizes
+  1/2/3/5/8 and a 3+5 batch split with all 27 inclusion paths checked. Twenty-seven
+  rejected cases cover invalid input, altered scope/sequence/content/predecessor,
+  wrong path structure, missing/reordered members, broken batch join and empty
+  batches. No production cryptographic implementation was added.
+- Commands (all exit 0): `python scripts/check_contracts.py`,
+  `node scripts/generate_vectors.mjs --check`, `git diff --check`.
+  Existing 28 schemas, 41 API operations, 16 envelope/schema fixtures, 35 role
+  authorization cases and 118 lifecycle cases also pass.
+- Environment: Python 3.13.15, Node v24.20.0; rfc8785 0.1.4 installed only
+  under ignored `artifacts/m01-05/python-tools` using
+  `python -m pip install --target artifacts/m01-05/python-tools rfc8785==0.1.4`.
+  Python checks used `$env:PYTHONPATH = (Resolve-Path
+  artifacts/m01-05/python-tools).Path`. The pinned extra requirement is in
+  `specs/vector-requirements.txt`; full tooling lock remains M02.
+- Evidence: `artifacts/m01-05/python-check.txt` and `node-check.txt` (ignored).
+  Limitations: no HTTP/resource-limit enforcement, real identity, SQL
+  acceptance, archive round-trip, signer, RPC, reorg or restored-state test
+  is claimed. These fixtures establish functional correctness and byte-level
+  interoperability at specification level only.
+- Next exact task: M01.06; threat-model every documented trust boundary and
+  map harmful outcomes to prevention/detection before and after anchoring.
+
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
 threat model, decision log.
@@ -144,7 +186,7 @@ All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
 
 ## Working tree
 
-M01.04 changes architecture/progress and the contract fixture documentation,
-adds four lifecycle/permission fixture files and the lifecycle checker, and
-extends the existing contract check entry point. No application source or
-migrations have been added.
+M01.05 changes architecture/decisions/progress and contract documentation,
+adds frozen canonicalization/proof fixtures and independent reference tools,
+and extends the contract checker. No application source or migrations have
+been added.

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "event_ref": "e_vector_5",
+  "manifest": {
+    "version": 1,
+    "installation_id": "inst-demo",
+    "tenant_id": "tenant-a",
+    "app_id": "payroll",
+    "scheme_version": 1,
+    "partition_id": 0,
+    "algorithm": "SHA-256",
+    "batch_key": "1111111111111111111111111111111111111111111111111111111111111111",
+    "start_sequence": 1,
+    "end_sequence": 5,
+    "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "terminal_head": "50379fdc02741f10931004051f423d2e99736186fc6b7a560d23c4a63a5448fb",
+    "count": 5,
+    "members": [
+      {
+        "event_ref": "e_vector_1",
+        "sequence": 1,
+        "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+        "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b"
+      },
+      {
+        "event_ref": "e_vector_2",
+        "sequence": 2,
+        "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+        "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c"
+      },
+      {
+        "event_ref": "e_vector_3",
+        "sequence": 3,
+        "content_digest": "aec569cc78fc65771b4344ea5264ccb3a939dc30eb50579650acf4f26172c087",
+        "chain_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36"
+      },
+      {
+        "event_ref": "e_vector_4",
+        "sequence": 4,
+        "content_digest": "08347e6a447714ec3004dca67152ba0fa5d9a5520f13ef91fe3bc7ec388740bf",
+        "chain_head": "ba633feff36b3a233ded5f7f7414186ebc7fe6b493040c3d5ff97a1fc52aaac6"
+      },
+      {
+        "event_ref": "e_vector_5",
+        "sequence": 5,
+        "content_digest": "a8d48c3bfde05430a077a5aaa79339d2be05e1288b9291ceb34c278ce4562bd9",
+        "chain_head": "50379fdc02741f10931004051f423d2e99736186fc6b7a560d23c4a63a5448fb"
+      }
+    ],
+    "root": "9ad641a6e6ea15f56f1670bee75e9fd609d4e20fa3a04e1df10956f683202b90"
+  },
+  "leaf_index": 4,
+  "tree_size": 5,
+  "siblings": [
+    {
+      "side": "LEFT",
+      "level": 2,
+      "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+    }
+  ]
+}

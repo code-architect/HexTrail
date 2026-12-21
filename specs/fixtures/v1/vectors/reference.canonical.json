@@ -1,0 +1,1 @@
+{"action":"role.changed","actor":{"id":"user-7","type":"user"},"app_id":"payroll","event_id":"evt-042","occurred_at":"2026-12-20T00:00:00.000000Z","payload":{"enabled":true},"resource":{"id":"role-2","type":"role"},"schema_version":1,"tenant_id":"tenant-a"}

@@ -66,6 +66,12 @@ profile; SHA-256 Merkle trees with frozen reference vectors.
 **Compatibility impact:** Required before first persistent events or format
 migration. Version previously consumed formats; never silently change meaning.
 
+**M01.05 freeze (2026-12-21):** `specs/canonicalization-v1.md` and
+`specs/proof-v1.md` document this same construction. Frozen bytes and expected
+values are under `specs/fixtures/v1/vectors/`. Independent Node and Python
+checks agree, including the published section 4.6 vector. This records the
+existing D04 format; it introduces no envelope, tenant or proof behavior change.
+
 ## D05 — Privacy and retention
 
 **Decision:** Reject prohibited sensitive fields before acceptance; no automated

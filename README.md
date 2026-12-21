@@ -1,3 +1,4 @@
+![Logo](hextrail.png)
 # Audit Logging & Integrity Framework
 
 A self-hosted, multi-tenant framework for collecting, searching, and verifying audit events.
@@ -46,9 +47,6 @@ Some documents may not yet exist in the repository. Check the project status bef
 
 ## Getting started
 
-The application is not ready to run yet. Once the local development stack is implemented, this section should provide verified setup commands, required tools, configuration steps, test instructions, and a working demonstration.
-
-For now, start with the project plan and verify the repository’s current state before making changes.
 
 ## Security and data
 
@@ -56,7 +54,7 @@ Use synthetic data for local development. Do not commit credentials, real custom
 
 ## License
 
-The project is intended to be free to use. Its source publication and software license have not yet been decided. No reuse or redistribution terms are granted by this README. Add the chosen license before distributing the project.
+The project is intended to be free to use. Its source publication and software license have not yet been decided.
 
 
 .venv\Scripts\Activate.ps1

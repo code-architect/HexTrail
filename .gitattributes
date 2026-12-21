@@ -1,0 +1,2 @@
+# Frozen vector bytes must survive Windows checkouts unchanged.
+specs/fixtures/v1/vectors/* text eol=lf

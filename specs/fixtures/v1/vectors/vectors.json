@@ -1,0 +1,1766 @@
+{
+  "version": 1,
+  "canonicalization_version": 1,
+  "proof_version": 1,
+  "producer": {
+    "runtime": "v24.20.0",
+    "implementation": "Node crypto SHA-256; ECMAScript primitive serialization and explicit UTF-16 property sorting",
+    "source": "scripts/generate_vectors.mjs",
+    "reference": "https://www.rfc-editor.org/rfc/rfc8785"
+  },
+  "canonical_cases": [
+    {
+      "id": "reference",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+      "same_as": null
+    },
+    {
+      "id": "reordered",
+      "input": {
+        "payload": {
+          "enabled": true
+        },
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "action": "role.changed",
+        "actor": {
+          "id": "user-7",
+          "type": "user"
+        },
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "event_id": "evt-042",
+        "app_id": "payroll",
+        "schema_version": 1
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+      "same_as": "reference"
+    },
+    {
+      "id": "offset_positive",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T05:30:00+05:30",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+      "same_as": "reference"
+    },
+    {
+      "id": "offset_negative",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-19T16:00:00-08:00",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+      "same_as": "reference"
+    },
+    {
+      "id": "unicode_sort",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "2": 2,
+          "10": 10,
+          "": 1,
+          "😀": 2,
+          "é": "é",
+          "é": "é"
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"10\":10,\"2\":2,\"é\":\"é\",\"é\":\"é\",\"😀\":2,\"\":1},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 295,
+      "expected_digest": "5eec3fe86e2a1efdd6ac29116652603ab94e28cf85d9e21ffc23068c77d60ca5",
+      "same_as": null
+    },
+    {
+      "id": "unicode_composed",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "text": "é"
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"text\":\"é\"},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 254,
+      "expected_digest": "418cede30809032ccaccd13d5419360460f9d02c04e61d4ea9c7d611ca720494",
+      "same_as": null
+    },
+    {
+      "id": "unicode_decomposed",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "text": "é"
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"text\":\"é\"},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 255,
+      "expected_digest": "c12f94e8ff7c25932951066fd688f1d486c647c2c13c2a07b6b6e52095de8ff7",
+      "same_as": null
+    },
+    {
+      "id": "safe_integer_bounds",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "min": -9007199254740991,
+          "max": 9007199254740991,
+          "zero": 0
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"max\":9007199254740991,\"min\":-9007199254740991,\"zero\":0},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 298,
+      "expected_digest": "526250f3c0fba5486008a4311afb865c76f4732641edfdeb9a69e921ee8c2b61",
+      "same_as": null
+    },
+    {
+      "id": "escaping",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "text": "quote\" slash/ backslash\\ \b\t\n\f\r\u0000\u001f",
+          "nested": [
+            null,
+            true,
+            false,
+            {
+              "z": "😀"
+            }
+          ]
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"nested\":[null,true,false,{\"z\":\"😀\"}],\"text\":\"quote\\\" slash/ backslash\\\\ \\b\\t\\n\\f\\r\\u0000\\u001f\"},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 341,
+      "expected_digest": "1793818cf9575a5f353ccb965515fe9c7a7ca4bb13bc5ecc1cfb6cb089f82322",
+      "same_as": null
+    },
+    {
+      "id": "altered_payload",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": false
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":false},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 258,
+      "expected_digest": "57d5076896ef8c131c8561090c4fbe729b6f5fac9dfa0b02fab4b74acec5c227",
+      "same_as": null
+    },
+    {
+      "id": "altered_action",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.created",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.created\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.000000Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "6bdcac9dc9c7d3c090896e9a162389fc6ff44073c4f760c39bf27e9eda203f10",
+      "same_as": null
+    },
+    {
+      "id": "fractional_time",
+      "input": {
+        "schema_version": 1,
+        "app_id": "payroll",
+        "event_id": "evt-042",
+        "occurred_at": "2026-12-20T00:00:00.1234Z",
+        "actor": {
+          "type": "user",
+          "id": "user-7"
+        },
+        "action": "role.changed",
+        "resource": {
+          "type": "role",
+          "id": "role-2"
+        },
+        "payload": {
+          "enabled": true
+        }
+      },
+      "trusted_tenant": "tenant-a",
+      "trusted_app": "payroll",
+      "expected_utf8": "{\"action\":\"role.changed\",\"actor\":{\"id\":\"user-7\",\"type\":\"user\"},\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.123400Z\",\"payload\":{\"enabled\":true},\"resource\":{\"id\":\"role-2\",\"type\":\"role\"},\"schema_version\":1,\"tenant_id\":\"tenant-a\"}",
+      "expected_length": 257,
+      "expected_digest": "b0d6ab513a3b6049cc852ca7057c78d39651f97cf3e5458f9f082f176593f01d",
+      "same_as": null
+    }
+  ],
+  "rejected_inputs": [
+    {
+      "id": "float",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"amount\":1.0}}"
+    },
+    {
+      "id": "nonfinite",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"amount\":NaN}}"
+    },
+    {
+      "id": "unsafe_integer",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"amount\":9007199254740992}}"
+    },
+    {
+      "id": "duplicate_key",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"x\":1,\"x\":2}}"
+    },
+    {
+      "id": "lone_surrogate",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"text\":\"\\ud800\"}}"
+    },
+    {
+      "id": "naive_time",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true}}"
+    },
+    {
+      "id": "fine_precision",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00.1234567Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true}}"
+    },
+    {
+      "id": "invalid_date",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-02-30T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true}}"
+    },
+    {
+      "id": "scope_mismatch",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true},\"tenant_id\":\"tenant-b\"}"
+    },
+    {
+      "id": "app_mismatch",
+      "raw_json": "{\"schema_version\":1,\"app_id\":\"finance\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true}}"
+    },
+    {
+      "id": "incompatible_version",
+      "raw_json": "{\"schema_version\":2,\"app_id\":\"payroll\",\"event_id\":\"evt-042\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"actor\":{\"type\":\"user\",\"id\":\"user-7\"},\"action\":\"role.changed\",\"resource\":{\"type\":\"role\",\"id\":\"role-2\"},\"payload\":{\"enabled\":true}}"
+    }
+  ],
+  "tree_cases": [
+    {
+      "id": "size_1",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        }
+      ],
+      "root": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 1,
+          "siblings": []
+        }
+      ]
+    },
+    {
+      "id": "size_2",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        },
+        {
+          "sequence": 2,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-2",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+          "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c",
+          "leaf": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+        }
+      ],
+      "root": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 2,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 2,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size_3",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        },
+        {
+          "sequence": 2,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-2",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+          "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c",
+          "leaf": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+        },
+        {
+          "sequence": 3,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-3",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "aec569cc78fc65771b4344ea5264ccb3a939dc30eb50579650acf4f26172c087",
+          "chain_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36",
+          "leaf": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+        }
+      ],
+      "root": "0de579319984df747a4a7a4d305266288c73166cbd35f5837f9e50b11b5d753c",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            }
+          ]
+        },
+        {
+          "leaf_index": 2,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size_5",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        },
+        {
+          "sequence": 2,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-2",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+          "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c",
+          "leaf": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+        },
+        {
+          "sequence": 3,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-3",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "aec569cc78fc65771b4344ea5264ccb3a939dc30eb50579650acf4f26172c087",
+          "chain_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36",
+          "leaf": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+        },
+        {
+          "sequence": 4,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-4",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "08347e6a447714ec3004dca67152ba0fa5d9a5520f13ef91fe3bc7ec388740bf",
+          "chain_head": "ba633feff36b3a233ded5f7f7414186ebc7fe6b493040c3d5ff97a1fc52aaac6",
+          "leaf": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+        },
+        {
+          "sequence": 5,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-5",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "a8d48c3bfde05430a077a5aaa79339d2be05e1288b9291ceb34c278ce4562bd9",
+          "chain_head": "50379fdc02741f10931004051f423d2e99736186fc6b7a560d23c4a63a5448fb",
+          "leaf": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+        }
+      ],
+      "root": "9ad641a6e6ea15f56f1670bee75e9fd609d4e20fa3a04e1df10956f683202b90",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "fc65132003089ecca069f011306b432d3a522c93fdfb05fa168c8c96cb6ba995"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "fc65132003089ecca069f011306b432d3a522c93fdfb05fa168c8c96cb6ba995"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            }
+          ]
+        },
+        {
+          "leaf_index": 2,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            }
+          ]
+        },
+        {
+          "leaf_index": 3,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            }
+          ]
+        },
+        {
+          "leaf_index": 4,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size_8",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        },
+        {
+          "sequence": 2,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-2",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+          "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c",
+          "leaf": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+        },
+        {
+          "sequence": 3,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-3",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "aec569cc78fc65771b4344ea5264ccb3a939dc30eb50579650acf4f26172c087",
+          "chain_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36",
+          "leaf": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+        },
+        {
+          "sequence": 4,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-4",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "08347e6a447714ec3004dca67152ba0fa5d9a5520f13ef91fe3bc7ec388740bf",
+          "chain_head": "ba633feff36b3a233ded5f7f7414186ebc7fe6b493040c3d5ff97a1fc52aaac6",
+          "leaf": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+        },
+        {
+          "sequence": 5,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-5",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "a8d48c3bfde05430a077a5aaa79339d2be05e1288b9291ceb34c278ce4562bd9",
+          "chain_head": "50379fdc02741f10931004051f423d2e99736186fc6b7a560d23c4a63a5448fb",
+          "leaf": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+        },
+        {
+          "sequence": 6,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-6",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dfcf7e1a0f845c0572d1e5966807d558d33583db8856817c0698bdce3d5be686",
+          "chain_head": "eb780d4a8c480e11df040f2bf5149423da35b41d97229df6cdfd70afb6466674",
+          "leaf": "e6c45778e44854b59de244eeac3594e6c06894ae9f6978af4bf1797c3044557d"
+        },
+        {
+          "sequence": 7,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-7",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "8679d89361a6b3ca6c3eaf0cb9c41fd9afdfd5398fca546913032dc884f82f53",
+          "chain_head": "3d42bdfe2272e41a9d5c8dcb1c151b58fcda437fabedcdd0ef82e07674ed4a3d",
+          "leaf": "12854e9910e6b1fbf7cf7dc4e33d4cdefdfae79f983ab48a0c6369187f260f2f"
+        },
+        {
+          "sequence": 8,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-8",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "fb2e2ac6a279c7ab72a29998724a04af904d036e3677a49ca46d40c723c3843a",
+          "chain_head": "5eaef2bbc3dc7c2a4ef06e1060a2dded5e9dbf84eb67e5a110a4e4327a6d9f63",
+          "leaf": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+        }
+      ],
+      "root": "389dd8765db4f8e92bce60947f09b7e05b23e4278196fb43a14fa52ea9f27ce2",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "fc65132003089ecca069f011306b432d3a522c93fdfb05fa168c8c96cb6ba995"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "55a39841bbd9d866f355426bdf5337095240de13d715509ef84a1c264128f23a"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "fc65132003089ecca069f011306b432d3a522c93fdfb05fa168c8c96cb6ba995"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "55a39841bbd9d866f355426bdf5337095240de13d715509ef84a1c264128f23a"
+            }
+          ]
+        },
+        {
+          "leaf_index": 2,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "55a39841bbd9d866f355426bdf5337095240de13d715509ef84a1c264128f23a"
+            }
+          ]
+        },
+        {
+          "leaf_index": 3,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "55a39841bbd9d866f355426bdf5337095240de13d715509ef84a1c264128f23a"
+            }
+          ]
+        },
+        {
+          "leaf_index": 4,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e6c45778e44854b59de244eeac3594e6c06894ae9f6978af4bf1797c3044557d"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "cafd056f129503a93e968abeb9de4da393c344269ee6bbd0f0b7a907456d3e40"
+            },
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+            }
+          ]
+        },
+        {
+          "leaf_index": 5,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "cafd056f129503a93e968abeb9de4da393c344269ee6bbd0f0b7a907456d3e40"
+            },
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+            }
+          ]
+        },
+        {
+          "leaf_index": 6,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "942527ec1cfc9cdf7161b7eb4dcb905f2fed30eb3fce00cda085e79c43a032b0"
+            },
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+            }
+          ]
+        },
+        {
+          "leaf_index": 7,
+          "tree_size": 8,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "12854e9910e6b1fbf7cf7dc4e33d4cdefdfae79f983ab48a0c6369187f260f2f"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "942527ec1cfc9cdf7161b7eb4dcb905f2fed30eb3fce00cda085e79c43a032b0"
+            },
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fb847fbcf6057457084e1e51662c952f28c0710698fc8fd1874e5b321a274c0e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch_1",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 1,
+      "previous_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 1,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-042",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dd6993f7dec3bcffec4657128eac708bf0dbccea3a28e2e47323662f9502c6cd",
+          "chain_head": "cbfe269a45e10cb10986ee022cb97784f12c5d1c2b7563ea9b9f527ee5535b9b",
+          "leaf": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+        },
+        {
+          "sequence": 2,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-2",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "34ced7b1273b9abcfcbb8f54c2bf00607ceaa62b5dea808fe8f63275c830a16d",
+          "chain_head": "bb60175ef843fcff4ed035b642ead2f0ccd4eb3d71cd86830009e5afbb8fe50c",
+          "leaf": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+        },
+        {
+          "sequence": 3,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-3",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "aec569cc78fc65771b4344ea5264ccb3a939dc30eb50579650acf4f26172c087",
+          "chain_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36",
+          "leaf": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+        }
+      ],
+      "root": "0de579319984df747a4a7a4d305266288c73166cbd35f5837f9e50b11b5d753c",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "e9cc86922ba4eea0e7372c0c65206956761b332b3b0be33f0b9ef08ccd20d562"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "bdcef96d1df2b6b76a82ea59d6eb341d7425af97a8014b3aa13082172188bd80"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "09155ddfbf31c2f280a5f260f63effe2f5660f2c424296439d8857fc0761d2a6"
+            }
+          ]
+        },
+        {
+          "leaf_index": 2,
+          "tree_size": 3,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "e8132f6e67ca5ef33ecf277ff5b73827c1b72351e2de2ddfb77a737b9d563ddb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch_2",
+      "context": {
+        "installation_id": "inst-demo",
+        "tenant_id": "tenant-a",
+        "app_id": "payroll",
+        "scheme_version": 1,
+        "partition_id": 0
+      },
+      "start_sequence": 4,
+      "previous_head": "ad4a621a2c67f39e9036754f4d8e3202e2f3cdedfef820e5eb0ffb356bf80b36",
+      "scope_digest": "abc7ee15a7e72644321a4549562d9a14f4d4e59b8ee8a08cd5c32c1bb3f39356",
+      "members": [
+        {
+          "sequence": 4,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-4",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "08347e6a447714ec3004dca67152ba0fa5d9a5520f13ef91fe3bc7ec388740bf",
+          "chain_head": "ba633feff36b3a233ded5f7f7414186ebc7fe6b493040c3d5ff97a1fc52aaac6",
+          "leaf": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+        },
+        {
+          "sequence": 5,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-5",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "a8d48c3bfde05430a077a5aaa79339d2be05e1288b9291ceb34c278ce4562bd9",
+          "chain_head": "50379fdc02741f10931004051f423d2e99736186fc6b7a560d23c4a63a5448fb",
+          "leaf": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+        },
+        {
+          "sequence": 6,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-6",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "dfcf7e1a0f845c0572d1e5966807d558d33583db8856817c0698bdce3d5be686",
+          "chain_head": "eb780d4a8c480e11df040f2bf5149423da35b41d97229df6cdfd70afb6466674",
+          "leaf": "e6c45778e44854b59de244eeac3594e6c06894ae9f6978af4bf1797c3044557d"
+        },
+        {
+          "sequence": 7,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-7",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "8679d89361a6b3ca6c3eaf0cb9c41fd9afdfd5398fca546913032dc884f82f53",
+          "chain_head": "3d42bdfe2272e41a9d5c8dcb1c151b58fcda437fabedcdd0ef82e07674ed4a3d",
+          "leaf": "12854e9910e6b1fbf7cf7dc4e33d4cdefdfae79f983ab48a0c6369187f260f2f"
+        },
+        {
+          "sequence": 8,
+          "envelope": {
+            "schema_version": 1,
+            "app_id": "payroll",
+            "event_id": "evt-vector-8",
+            "occurred_at": "2026-12-20T00:00:00.000000Z",
+            "actor": {
+              "type": "user",
+              "id": "user-7"
+            },
+            "action": "role.changed",
+            "resource": {
+              "type": "role",
+              "id": "role-2"
+            },
+            "payload": {
+              "enabled": true
+            },
+            "tenant_id": "tenant-a"
+          },
+          "content_digest": "fb2e2ac6a279c7ab72a29998724a04af904d036e3677a49ca46d40c723c3843a",
+          "chain_head": "5eaef2bbc3dc7c2a4ef06e1060a2dded5e9dbf84eb67e5a110a4e4327a6d9f63",
+          "leaf": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+        }
+      ],
+      "root": "321f11dc2cb8a56b729de2b6c07f98d43d47ebd4842e7dee630badcd8d94cefc",
+      "proofs": [
+        {
+          "leaf_index": 0,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "98f36f959707f94c78c1e726b922a5a49b17535530d446982b099b360cd4eeeb"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "78e545483119317739e2b7c27fb14026014cac1e2b761bcb1d37f68bfc8140ed"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+            }
+          ]
+        },
+        {
+          "leaf_index": 1,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "697d8e8e326db3615826ec962ace555f171ca0b4c52f21f78bd6ba795c8c3aa8"
+            },
+            {
+              "side": "RIGHT",
+              "level": 1,
+              "digest": "78e545483119317739e2b7c27fb14026014cac1e2b761bcb1d37f68bfc8140ed"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+            }
+          ]
+        },
+        {
+          "leaf_index": 2,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "RIGHT",
+              "level": 0,
+              "digest": "12854e9910e6b1fbf7cf7dc4e33d4cdefdfae79f983ab48a0c6369187f260f2f"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "4d5f0cf1ab1446cc8fe1cb42bedfaf558701ba38124fa9044834662778e9de29"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+            }
+          ]
+        },
+        {
+          "leaf_index": 3,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 0,
+              "digest": "e6c45778e44854b59de244eeac3594e6c06894ae9f6978af4bf1797c3044557d"
+            },
+            {
+              "side": "LEFT",
+              "level": 1,
+              "digest": "4d5f0cf1ab1446cc8fe1cb42bedfaf558701ba38124fa9044834662778e9de29"
+            },
+            {
+              "side": "RIGHT",
+              "level": 2,
+              "digest": "567ccc6e05709c15d0e704c0f47a04e390a179357aaeab2bbbcfb20256c3c9a1"
+            }
+          ]
+        },
+        {
+          "leaf_index": 4,
+          "tree_size": 5,
+          "siblings": [
+            {
+              "side": "LEFT",
+              "level": 2,
+              "digest": "fe4b52b215d918aa262b3ff4f4878c5c19fc2ca6c2f7c5f658a5709e5f325b3a"
+            }
+          ]
+        }
+      ],
+      "previous_batch": "batch_1"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "changed_content",
+      "vector": "size_5",
+      "mutation": "content",
+      "expected": false
+    },
+    {
+      "id": "wrong_scope",
+      "vector": "size_5",
+      "mutation": "scope",
+      "expected": false
+    },
+    {
+      "id": "wrong_sequence",
+      "vector": "size_5",
+      "mutation": "sequence",
+      "expected": false
+    },
+    {
+      "id": "wrong_predecessor",
+      "vector": "size_5",
+      "mutation": "predecessor",
+      "expected": false
+    },
+    {
+      "id": "missing_member",
+      "vector": "size_5",
+      "mutation": "missing_member",
+      "expected": false
+    },
+    {
+      "id": "reordered_members",
+      "vector": "size_5",
+      "mutation": "reordered_members",
+      "expected": false
+    },
+    {
+      "id": "wrong_side",
+      "vector": "size_5",
+      "mutation": "side",
+      "expected": false
+    },
+    {
+      "id": "wrong_sibling",
+      "vector": "size_5",
+      "mutation": "sibling",
+      "expected": false
+    },
+    {
+      "id": "wrong_level",
+      "vector": "size_5",
+      "mutation": "level",
+      "expected": false
+    },
+    {
+      "id": "missing_sibling",
+      "vector": "size_5",
+      "mutation": "missing_sibling",
+      "expected": false
+    },
+    {
+      "id": "extra_sibling",
+      "vector": "size_5",
+      "mutation": "extra_sibling",
+      "expected": false
+    },
+    {
+      "id": "wrong_leaf_index",
+      "vector": "size_5",
+      "mutation": "leaf_index",
+      "expected": false
+    },
+    {
+      "id": "wrong_tree_size",
+      "vector": "size_5",
+      "mutation": "tree_size",
+      "expected": false
+    },
+    {
+      "id": "wrong_root",
+      "vector": "size_5",
+      "mutation": "root",
+      "expected": false
+    },
+    {
+      "id": "broken_batch_join",
+      "vector": "batch_2",
+      "mutation": "predecessor",
+      "expected": false
+    }
+  ],
+  "manifest_digest": "ca46283a2d07561d283d7e6de30a0b4422a7118ae5ae80a8605750f7e9353e8d"
+}

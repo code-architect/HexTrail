@@ -79,5 +79,15 @@
     "parser_valid": false,
     "expected_http": 400,
     "runtime_check": "Reject duplicate JSON keys at every depth before schema validation."
+  },
+  {
+    "file": "vectors/manifest-five.json",
+    "schema": "manifest",
+    "schema_valid": true
+  },
+  {
+    "file": "vectors/proof-odd-last.json",
+    "schema": "proof",
+    "schema_valid": true
   }
 ]

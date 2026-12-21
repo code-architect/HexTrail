@@ -535,6 +535,12 @@ do not substitute for runtime authorization or concurrency verification.
 
 ### 4.6 Proof format v1 and independent check
 
+M01.05 freezes this profile in `specs/canonicalization-v1.md`,
+`specs/proof-v1.md` and `specs/fixtures/v1/vectors/`. The standalone Node
+reference and independent Python/library checker must agree on expected bytes,
+digests, chains and inclusion paths. These are specification-level checks;
+runtime provider verification remains a later milestone gate.
+
 Use established libraries for RFC 8785, SHA-256 and Ethereum transaction handling. Version the evidence format as a project protocol. Freeze vectors before processing real events. `H` returns 32 raw SHA-256 bytes, `||` means byte concatenation, `u64` means unsigned big-endian eight bytes, and `J` is the canonical UTF-8 encoding from 4.2. Hex is display only. Each leading `0xNN` is one byte.
 
 ```text

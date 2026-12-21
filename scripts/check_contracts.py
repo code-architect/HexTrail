@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 from check_lifecycle import check_lifecycle
+from check_vectors import check_vectors
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "specs"
@@ -92,7 +93,9 @@ def main() -> None:
         )
         assert validator.is_valid(read_json(path)) == case["schema_valid"], case["file"]
     roles, machines, auth_cases, transition_cases = check_lifecycle(SPECS, api)
+    canonical_cases, tree_cases, rejected_cases = check_vectors()
     print(f"PASS: {len(documents)} schemas, {len(operation_ids)} operations, {len(cases)} fixtures; {roles} roles, {machines} state machines, {auth_cases} authorization cases, {transition_cases} transition cases; runtime authorization and evidence checks not run.")
+    print(f"PASS: independent Python vector check: {canonical_cases} canonical cases, {tree_cases} tree/batch cases, {rejected_cases} rejected inputs/proofs; live provider verification not run.")
 
 
 if __name__ == "__main__":

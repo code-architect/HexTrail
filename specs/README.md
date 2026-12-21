@@ -3,10 +3,30 @@
 M01.03 defines proposed interfaces, not a running API. `openapi.yaml` is
 OpenAPI 3.1, with JSON Schema 2020-12 files under `schemas/v1/`. The schemas
 apply to JSON data after strict decoding. Run `python scripts/check_contracts.py`
-from the root with PyYAML, jsonschema and referencing available. M02 must lock
+from the root with PyYAML, jsonschema, referencing and rfc8785 available. M02 must lock
 these development dependencies. This check validates schemas, fixture outcomes,
 local references, operation IDs and path parameters; it does not exercise HTTP,
-authorization, persistence or evidence verification.
+authorization, persistence or live provider evidence verification. Frozen
+canonicalization/proof vectors are now checked independently in Python.
+
+## Frozen canonicalization and proofs (M01.05)
+
+The normative local profile is in [canonicalization-v1.md](canonicalization-v1.md)
+and [proof-v1.md](proof-v1.md). The frozen values are under `fixtures/v1/vectors/`.
+Install the additional dependency into your active development environment with
+`python -m pip install -r specs/vector-requirements.txt`, then run:
+
+```powershell
+python scripts/check_contracts.py
+node scripts/generate_vectors.mjs --check
+```
+
+The Python command compares a separate library-based calculation against frozen
+expected bytes/digests/paths. The Node command independently reproduces all
+expected files without modifying them. Source-generation runtime is recorded
+in the fixtures; a subsequent Node runtime version may differ if values match.
+No generator runs implicitly in the checker. Changing these versioned fixtures
+requires review of compatibility, not regeneration to make a failing test pass.
 
 ## Identity and data exposure
 

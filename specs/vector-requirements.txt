@@ -1,0 +1,2 @@
+# Additional dependency for M01.05 specification checks; full tooling lock is M02.
+rfc8785==0.1.4
