@@ -41,3 +41,66 @@ Architecture. It ingests, queries, and verifies audit events.
   modify Tenant B's data. When changing retry behavior, check replay.
 - Report what changed, which checks ran, their results, and any checks
   you could not run.
+
+## Python Coding Standards
+
+### Naming
+
+- Use snake_case for functions, variables, and modules.
+- Use PascalCase for classes.
+- Use UPPER_CASE for constants.
+- Choose descriptive names that explain their purpose.
+
+### Functions
+
+- Use type hints for function parameters and return values.
+- Keep functions focused on one clear responsibility.
+- Use explicit names for parameters and return values.
+- Avoid deeply nested logic when a clear alternative exists.
+
+### Classes
+
+- Give each class a clear responsibility.
+- Add type hints to public methods.
+- Inject external dependencies through the constructor
+  when appropriate.
+- Keep database and framework-specific code in adapters.
+
+### Documentation
+
+- Add a short docstring to public classes and functions.
+- Explain what the function does and any important behavior.
+- Document parameters, return values, and exceptions
+  when they are not obvious.
+- Add comments to explain important decisions or
+  non-obvious logic.
+
+### Error Handling
+
+- Raise specific exceptions with clear messages.
+- Do not silently ignore errors.
+- Do not include credentials or sensitive audit payloads
+  in error messages or logs.
+
+### Code Example
+
+Follow this general style:
+
+```python
+class AuditEventValidator:
+    """Validate audit events before ingestion."""
+
+    def validate(self, event: AuditEvent) -> None:
+        """Validate the required fields of an audit event.
+
+        Args:
+            event: The audit event to validate.
+
+        Raises:
+            InvalidAuditEventError: If the event is invalid.
+        """
+        if not event.event_id:
+            raise InvalidAuditEventError(
+                "The audit event must have an event ID."
+            )
+```

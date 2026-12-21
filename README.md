@@ -8,3 +8,5 @@
 8. TESTING.md
 9. README.md
 10. .gitignore
+
+.venv\Scripts\Activate.ps1
