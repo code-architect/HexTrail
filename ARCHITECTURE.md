@@ -54,6 +54,11 @@ The arrows show runtime calls across use cases. Only authorized background use c
 
 ### Security boundaries
 
+The [M01.06 threat model](docs/security/threat-model.md) records the actors,
+read/modify/delete capabilities, prevention/detection controls, limits before
+and after independent anchoring, and planned V-case evidence for each boundary.
+It is a design review; runtime controls require their milestone evidence.
+
 1. Treat producer assertions, user filters, queue fields and RPC responses as untrusted. Bind every resource to a verified scope. Role checks and scoped storage constraints must agree.
 2. Separate operator, migrator, serving, archive, signer and recovery privileges. The regular API cannot sign transactions, administer buckets or alter sealed history.
 3. Protect transport outside loopback, encrypt persistent stores and backups, and obtain secrets via references. A compromised DB administrator can alter unanchored evidence. Compare independent archived manifests and external commitments to detect later changes.

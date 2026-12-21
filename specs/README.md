@@ -9,6 +9,10 @@ local references, operation IDs and path parameters; it does not exercise HTTP,
 authorization, persistence or live provider evidence verification. Frozen
 canonicalization/proof vectors are now checked independently in Python.
 
+The [M01.06 threat model](../docs/security/threat-model.md) links the specified
+controls and trust assumptions to harmful outcomes and planned verification
+cases, including the limits of local anchoring and privileged recovery.
+
 ## Frozen canonicalization and proofs (M01.05)
 
 The normative local profile is in [canonicalization-v1.md](canonicalization-v1.md)

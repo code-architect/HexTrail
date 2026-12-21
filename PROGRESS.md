@@ -2,8 +2,9 @@
 
 ## Current position
 
-M00 is verified. M01.01–M01.05 are complete; next task: **M01.06**, document
-the threat model across producers, users, operators, providers and recovery.
+M00 is verified. M01.01–M01.06 are complete; next task: **M01.07**, reconcile
+the decision log and record selected profiles, local performance fixture and
+support matrix, distinguishing approved values from local defaults.
 No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
@@ -168,6 +169,40 @@ were expected or run for this read-only inventory milestone.
 - Next exact task: M01.06; threat-model every documented trust boundary and
   map harmful outcomes to prevention/detection before and after anchoring.
 
+### M01.06 — Trust boundaries and threat model — VERIFIED (design review)
+
+- Owner: Codex; checkpoint 2026-12-21T08:41:07Z; branch `master`, base
+  `1210d4d`. Worktree was clean at task start. No change to tenant isolation,
+  event format, proof behavior or accepted decisions was introduced.
+- Added `docs/security/threat-model.md`: ten requested boundaries (producer,
+  browser, operator, queue, database, archive, signer, external RPC, recovery
+  site and build chain), asset/actor capabilities and 24 stable threat IDs.
+- Each threat records harmful outcomes, specified prevention/detection,
+  role ownership and planned V-case evidence. The assurance table distinguishes
+  protections before and after independent anchoring, including confidentiality,
+  deletion/availability, producer truth, continuity and verification freshness.
+- Explicit residual limits: local host controls the development chain and all
+  local copies; coordinated replacement of every trusted source may be
+  undetectable; producer truth and omitted pre-submission actions need external
+  evidence; a root cannot restore missing payloads or cancel an already-sent
+  transaction. These are assurance limits, not new product behavior.
+- Linked the model from ARCHITECTURE.md and `specs/README.md`. Retained D03–D09
+  production choices as open and recorded a D01 naming discrepancy between
+  PLANS.md and DECISIONS.md for M01.07 to reconcile without overwriting decisions.
+- V01 specification review: manual comparison against M01.06, architecture,
+  permission/lifecycle contracts, requirements and V-case definitions.
+  Inline Python reference review (`python -` through PowerShell stdin), exit 0:
+  10 boundaries, 24 unique threats, 7 valid source links, 59 defined V-case
+  references and 2 valid entry links. Evidence:
+  `artifacts/m01-06/document-check.txt` (ignored). `git diff --check` exit 0.
+- Checks not run: runtime security/fault tests and unchanged contract/vector
+  suites. This is a documentation-only task. Listed V-cases identify future
+  implementation evidence; no control was marked runtime verified and M01's
+  overall gate still requires M01.07/M01.08.
+- Next exact task: M01.07; read its D01–D09 table plus DECISIONS.md, enumerate
+  selected/deferred profiles and distinguish local fixture/support defaults
+  from values requiring deployment approval or measured evidence.
+
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
 threat model, decision log.
@@ -186,7 +221,6 @@ All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
 
 ## Working tree
 
-M01.05 changes architecture/decisions/progress and contract documentation,
-adds frozen canonicalization/proof fixtures and independent reference tools,
-and extends the contract checker. No application source or migrations have
-been added.
+M01.06 adds the threat model, links it from architecture/specification docs,
+and updates this ledger. No application source, schemas, fixtures or migrations
+were changed in this task.
