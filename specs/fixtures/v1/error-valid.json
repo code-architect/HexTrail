@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Scope denied",
+  "status": 403,
+  "code": "SCOPE_DENIED",
+  "detail": "Scope is not authorized.",
+  "correlation_id": "req-demo"
+}

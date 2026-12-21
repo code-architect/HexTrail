@@ -219,6 +219,125 @@ The review draft PRD v0.1 defines FR-01 through FR-14. The six diagrams supply t
 
 ## 4. Implementation contracts
 
+### 4.0 M01 architecture baseline
+
+The architecture below is the local reference profile selected in
+`DECISIONS.md`. It is a design contract; components and infrastructure are
+not claimed to exist until their milestone evidence is recorded.
+
+**Storage and runtime adapters.** MySQL 8/InnoDB is authoritative for tenant
+grants, accepted event bytes and digest, receipts, partition sequence, job
+state, attempts, transactional outbox, sealed membership, manifests and
+status. Event and receipt data are append-only; processing state is separate.
+Floci at `floci:4566` supplies local SQS-compatible queues and versioned S3
+archive objects. Anvil on chain ID 31337 is the local proof target. SQLAlchemy
+and PyMySQL, boto3, Web3.py and the signer are outbound adapter choices behind
+core-owned ports. MySQL is required for acceptance; queue, object storage and
+proof destinations are not called synchronously on the acceptance path.
+
+**Trust boundaries.** The installation operator controls deployment and
+configuration. Producer and user credentials establish identity; tenant and
+application scope comes from current grants, never an untrusted request field.
+The API process cannot administer archive buckets or sign transactions.
+Workers receive job references and re-authorize scope against durable records.
+Queue messages, provider responses and RPC observations are untrusted hints.
+Archive and signer privileges are separate. Recovery promotion requires
+independently enforced writer fencing. A single actor controlling the
+database, every archive copy and signer remains outside the assurance boundary.
+
+**Transaction boundary.** The application unit of work owns commit and
+rollback. Repository adapters may flush constraints but never commit.
+
+| Operation | MySQL transaction contents | External effects | Recovery source |
+|---|---|---|---|
+| Accept new event | Recheck grant; insert immutable event, receipt, contiguous partition sequence, archive and integrity jobs, and outbox rows | None before commit; return 202 only after commit | Scoped producer key, receipt, jobs and outbox |
+| Retry accepted key | Read original digest and receipt; same content returns original result, changed content conflicts | None | Original event and receipt |
+| Claim/finish stage | Claim due job with lease/fencing generation; record attempt and stage result/status | Queue or destination call occurs outside transaction | Job, attempt ledger, durable due time and provider inspection |
+| Seal batch | Lock partition head; freeze ordered membership and manifest, update stage intents | None in transaction | Sealed membership and versioned manifest row |
+| Save anchor intent | Persist validated intent and nonce reservation first; in a subsequent transaction save encrypted signed bytes/hash and job state before broadcast | Sign the saved intent outside SQL; broadcast only the persisted signed result | Intent, nonce ledger, transaction hash, registry and canonical chain history |
+| Admin mutation/replay | Change grant or replay state and append scoped control audit event atomically | Queue dispatch follows durable outbox | Grant history, control audit and job ledger |
+
+### Focused runtime views
+
+#### Durable acceptance and independent payload path
+
+```mermaid
+sequenceDiagram
+  participant P as Producer
+  participant I as Inbound API
+  participant U as AcceptEvent use case
+  participant DB as MySQL writer
+  participant W as Archive worker
+  participant O as Object archive
+  P->>I: Credential + event
+  I->>U: Validated command + resolved TenantContext
+  U->>DB: Transaction: event bytes/digest, receipt, sequence, archive job, integrity job, outbox
+  DB-->>U: Commit confirmed
+  U-->>I: Receipt
+  I-->>P: 202 + opaque event_ref/status_url
+  W->>DB: Claim archive job later
+  W->>O: Store exact accepted bytes conditionally
+  W->>DB: Persist object version and archive outcome
+```
+
+The object archive path is independent of sealing and blockchain availability.
+The queue carries references, not raw payloads. Archive failure leaves the
+committed event and due job recoverable.
+
+#### Background processing
+
+```mermaid
+flowchart LR
+  DB[(MySQL jobs + outbox)] --> Relay[Outbox relay]
+  Relay --> Q[Floci SQS / SQS]
+  Q --> W1[Archive worker]
+  Q --> W2[Integrity worker]
+  W1 --> S3[Floci S3 / S3]
+  W1 --> DB
+  W2 --> DB
+  W2 --> Seal[Seal manifest]
+  Seal --> DB
+  DB --> Manifest[Manifest archive job]
+  Manifest --> S3
+  DB --> Anchor[Anchor job]
+  Anchor --> Signer[Signer + Anvil / approved chain]
+  Signer --> DB
+  Reconcile[Recovery scanner] --> DB
+```
+
+Workers claim a durable stage under a lease, verify scope from MySQL, perform
+an idempotent external operation, then record its observed result. Archive
+and integrity use independent jobs and status. The reconciler finds due,
+expired-lease, published-but-unclaimed and uncertain work; queue presence is
+never the sole recovery record.
+
+#### Recovery authority and fencing
+
+```mermaid
+sequenceDiagram
+  participant S as Recovery scanner
+  participant DB as Durable records
+  participant A as Independent authority
+  participant Old as Former writer
+  participant New as Candidate writer
+  participant P as Providers
+  S->>DB: Compare receipts, jobs, attempts, archives and proof observations
+  S->>A: Request authority for next epoch
+  A-->>S: Deny until former writer is fenced
+  S->>Old: Disable writes, signing and broadcast
+  Old-->>S: Fence evidence
+  S->>A: Verify fence and acquire lease/epoch
+  A-->>New: Grant exclusive writer epoch
+  New->>P: Resume after data and entitlement reconciliation
+```
+
+If fencing or evidence comparison is uncertain, the candidate remains
+read-only. Restore alone does not authorize writes. Reconcile acknowledged
+receipts, replica state, object versions and registry roots; quarantine
+divergent partitions and report gaps before resuming.
+The authority must validate enforced denial of the old writer's database,
+signer and broadcast access; an acknowledgement from that writer is insufficient.
+
 ### 4.1 Repository and code boundaries
 
 Use these paths for a new implementation. If equivalent paths already exist, map them in `ARCHITECTURE.md` and reuse them. Create each file with its first behavior. Never generate an empty tree simply to match this table.

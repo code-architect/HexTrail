@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verification v1",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "LOCAL_VALID",
+        "VERIFIED",
+        "MISMATCH",
+        "INDETERMINATE",
+        "EVIDENCE_EXPIRED"
+      ]
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,6})?(?:Z|[+-]\\d\\d:\\d\\d)$"
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "evidence_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "local_inclusion": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID",
+        "UNKNOWN"
+      ]
+    },
+    "canonical_receipt": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "state",
+    "local_inclusion",
+    "canonical_receipt"
+  ],
+  "additionalProperties": false
+}

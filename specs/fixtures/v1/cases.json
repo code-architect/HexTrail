@@ -1,0 +1,83 @@
+[
+  {
+    "file": "event-valid.json",
+    "schema": "event",
+    "schema_valid": true
+  },
+  {
+    "file": "receipt-valid.json",
+    "schema": "receipt",
+    "schema_valid": true
+  },
+  {
+    "file": "error-valid.json",
+    "schema": "error",
+    "schema_valid": true
+  },
+  {
+    "file": "job-valid.json",
+    "schema": "job",
+    "schema_valid": true
+  },
+  {
+    "file": "manifest-structural.json",
+    "schema": "manifest",
+    "schema_valid": true
+  },
+  {
+    "file": "proof-structural.json",
+    "schema": "proof",
+    "schema_valid": true
+  },
+  {
+    "file": "event-missing-payload.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-unknown-field.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-fractional-number.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-unsafe-integer.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-naive-time.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-incompatible-version.json",
+    "schema": "event",
+    "schema_valid": false,
+    "expected_http": 422
+  },
+  {
+    "file": "event-cross-tenant.json",
+    "schema": "event",
+    "schema_valid": true,
+    "authenticated_tenant": "tenant-a",
+    "authenticated_app": "payroll",
+    "expected_http": 403,
+    "runtime_check": "Reject tenant mismatch before any event lookup or write; not a schema assertion."
+  },
+  {
+    "file": "event-duplicate-key.txt",
+    "parser_valid": false,
+    "expected_http": 400,
+    "runtime_check": "Reject duplicate JSON keys at every depth before schema validation."
+  }
+]

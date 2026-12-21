@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "installation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "scheme_version": {
+      "const": 1
+    },
+    "partition_id": {
+      "const": 0
+    },
+    "algorithm": {
+      "const": "SHA-256"
+    },
+    "batch_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "start_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "end_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "terminal_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "chain_head": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "event_ref",
+          "sequence",
+          "content_digest",
+          "chain_head"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "version",
+    "installation_id",
+    "tenant_id",
+    "app_id",
+    "scheme_version",
+    "partition_id",
+    "algorithm",
+    "batch_key",
+    "start_sequence",
+    "end_sequence",
+    "previous_head",
+    "terminal_head",
+    "count",
+    "members",
+    "root"
+  ],
+  "additionalProperties": false
+}

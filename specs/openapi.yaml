@@ -1,0 +1,1543 @@
+openapi: 3.1.0
+info:
+  title: Audit framework API
+  version: 1.0.0
+  description: Design contract, not implemented service. See README.md for semantic
+    limits, browser routes, compatibility and privacy. Tenant scope is credential-derived.
+    All errors are sanitized; input bytes, credentials, object keys and provider internals
+    are excluded.
+servers:
+- url: http://127.0.0.1:8080
+  description: Loopback synthetic evaluation only; deployed profile requires TLS
+paths:
+  /health/live:
+    get:
+      operationId: get_health_live
+      summary: Minimal process probe
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security: []
+      x-required-permissions: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/health.json
+        '400': &id001
+          description: Malformed syntax
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '401': &id002
+          description: Missing, invalid or expired credential
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+        '403': &id003
+          description: Denied action or forged scope
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '404': &id004
+          description: Absent or inaccessible resource
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '409': &id005
+          description: Conflicting content or stale expected version
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '413': &id006
+          description: Body exceeds 256 KiB
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '415': &id007
+          description: Unsupported media type
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '422': &id008
+          description: Schema or selection error
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+        '429': &id009
+          description: Rate limit; retry guidance
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+          headers:
+            Retry-After:
+              schema:
+                type: string
+        '503': &id010
+          description: Mandatory dependency unavailable; retry same key after uncertain
+            commit
+          content:
+            application/problem+json:
+              schema:
+                $ref: ./schemas/v1/error.json
+          headers:
+            Retry-After:
+              schema:
+                type: string
+  /health/ready:
+    get:
+      operationId: get_health_ready
+      summary: Minimal process probe
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security: []
+      x-required-permissions: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/health.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/events:
+    post:
+      operationId: post_v1_events
+      summary: event:write
+      description: Exactly one current app grant. No downstream calls before commit.
+        Stable case-sensitive tenant/app/event key. Identical retry returns the stored
+        immutable 202 body at every processing stage; changed content returns 409.
+        Resolve ambiguous commit on writer or return 503 with same-key retry guidance.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - event:write
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/receipt.json
+          headers:
+            X-Audit-Duplicate:
+              schema:
+                type: boolean
+              description: Optional retry indicator; receipt remains unchanged.
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/event.json
+    get:
+      operationId: get_v1_events
+      summary: event:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - event:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/event-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      parameters:
+      - name: app_id
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[^\x00-\x1f\x7f/\\]+$
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date-time
+          pattern: ^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date-time
+          pattern: ^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$
+      - name: action
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[^\x00-\x1f\x7f/\\]+$
+      - name: actor_id
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[^\x00-\x1f\x7f/\\]+$
+      - name: resource_id
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[^\x00-\x1f\x7f/\\]+$
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[^\x00-\x1f\x7f/\\]+$
+  /v1/events/{event_ref}:
+    parameters:
+    - name: event_ref
+      in: path
+      required: true
+      schema: &id011
+        type: string
+        minLength: 1
+        maxLength: 128
+        pattern: ^[^\x00-\x1f\x7f/\\]+$
+    get:
+      operationId: get_v1_events_event_ref
+      summary: event:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - event:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/event-view.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/events/{event_ref}/status:
+    parameters:
+    - name: event_ref
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_events_event_ref_status
+      summary: event:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - event:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/status.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/events/{event_ref}/proof:
+    parameters:
+    - name: event_ref
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_events_event_ref_proof
+      summary: proof:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - proof:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/proof.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+        '202':
+          description: Evidence not sealed yet; pending is a successful state
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/status.json
+  /v1/events/{event_ref}/verify:
+    parameters:
+    - name: event_ref
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_events_event_ref_verify
+      summary: proof:verify
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - proof:verify
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/verification.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/events/{event_ref}/archive:
+    parameters:
+    - name: event_ref
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_events_event_ref_archive
+      summary: archive:read payload:read
+      description: Fetch exact archived version under current scope and payload grant;
+        check stored digest before returning bytes. Object keys and provider internals
+        are withheld.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - archive:read
+      - payload:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/event.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/exports:
+    post:
+      operationId: post_v1_exports
+      summary: event:read event:export
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - event:read
+      - event:export
+      responses:
+        '200':
+          description: Audited bounded CSV; at most 5000 rows and 10 MiB. Reject excess
+            before streaming. Escape formula-leading cells.
+          content:
+            text/csv:
+              schema:
+                type: string
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/search.json
+  /v1/ops/jobs:
+    get:
+      operationId: get_v1_ops_jobs
+      summary: job:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - job:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/job-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/ops/jobs/{job_id}:
+    parameters:
+    - name: job_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_ops_jobs_job_id
+      summary: job:read
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - job:read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/job-view.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/ops/jobs/{job_id}/replay:
+    parameters:
+    - name: job_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_ops_jobs_job_id_replay
+      summary: job:replay
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - job:replay
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/job-view.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants:
+    get:
+      operationId: get_v1_admin_tenants
+      summary: platform:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - platform:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/tenant-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants
+      summary: platform:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - platform:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/tenant.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/tenant-create.json
+  /v1/admin/tenants/{tenant_id}:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/tenant.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+  /v1/admin/tenants/{tenant_id}/status:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_status
+      summary: tenant:lifecycle
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:lifecycle
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/tenant.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/change.json
+  /v1/admin/tenants/{tenant_id}/applications:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id_applications
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_applications
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/app-create.json
+  /v1/admin/tenants/{tenant_id}/applications/{app_id}/status:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: app_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_applications_app_id_status
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/change.json
+  /v1/admin/tenants/{tenant_id}/grants:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id_grants
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_grants
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/grant-create.json
+  /v1/admin/tenants/{tenant_id}/grants/{grant_id}/revoke:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: grant_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_grants_grant_id_revoke
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants/{tenant_id}/memberships:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id_memberships
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_memberships
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/membership-create.json
+  /v1/admin/tenants/{tenant_id}/memberships/{membership_id}/revoke:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: membership_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_memberships_membership_id_revoke
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants/{tenant_id}/policies:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id_policies
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_policies
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/policy-create.json
+  /v1/admin/tenants/{tenant_id}/policies/{policy_id}/activate:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: policy_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_policies_policy_id_activate
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants/{tenant_id}/holds:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    get:
+      operationId: get_v1_admin_tenants_tenant_id_holds
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-page.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_holds
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/hold-create.json
+  /v1/admin/tenants/{tenant_id}/holds/{hold_id}/release:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: hold_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_holds_hold_id_release
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants/{tenant_id}/credentials:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_credentials
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/credential-issued.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/credential-create.json
+  /v1/admin/tenants/{tenant_id}/credentials/{credential_id}/rotate:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: credential_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_credentials_credential_id_rotate
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/credential-issued.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /v1/admin/tenants/{tenant_id}/credentials/{credential_id}/revoke:
+    parameters:
+    - name: tenant_id
+      in: path
+      required: true
+      schema: *id011
+    - name: credential_id
+      in: path
+      required: true
+      schema: *id011
+    post:
+      operationId: post_v1_admin_tenants_tenant_id_credentials_credential_id_revoke
+      summary: tenant:admin
+      description: Resolve current identity and grants; enforce tenant/app scope before
+        resource lookup. No implicit payload permission. Inaccessible objects return
+        404.
+      security:
+      - bearerAuth: []
+      x-required-permissions:
+      - tenant:admin
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/v1/control-result.json
+        '400': *id001
+        '401': *id002
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '413': *id006
+        '415': *id007
+        '422': *id008
+        '429': *id009
+        '503': *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/v1/replay.json
+  /login:
+    get:
+      operationId: get_login
+      summary: Browser login
+      security: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      x-required-permissions: []
+    post:
+      operationId: post_login
+      summary: Browser login
+      security: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+              - csrf_token
+              - username
+              - password
+              properties:
+                csrf_token:
+                  type: string
+                  minLength: 1
+                username:
+                  type: string
+                  minLength: 1
+                password:
+                  type: string
+                  minLength: 1
+              additionalProperties: false
+      x-required-permissions: []
+  /logout:
+    post:
+      operationId: post_logout
+      summary: Browser logout
+      security:
+      - browserSession: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+              - csrf_token
+              properties:
+                csrf_token:
+                  type: string
+                  minLength: 1
+              additionalProperties: false
+      x-required-permissions: []
+  /events:
+    get:
+      operationId: get_events
+      summary: Browser events
+      security:
+      - browserSession: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      x-required-permissions:
+      - event:read
+  /admin:
+    get:
+      operationId: get_admin
+      summary: Browser admin
+      security:
+      - browserSession: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      x-required-permissions:
+      - tenant:admin
+  /ops:
+    get:
+      operationId: get_ops
+      summary: Browser ops
+      security:
+      - browserSession: []
+      responses:
+        '200':
+          description: Escaped HTML with no unauthorized fields
+          content:
+            text/html:
+              schema:
+                type: string
+        '303':
+          description: Redirect after session mutation
+          headers:
+            Location:
+              schema:
+                type: string
+        '403':
+          description: Invalid CSRF token or denied current role
+      x-required-permissions:
+      - job:read
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Scoped service token or human API credential. Each operation also
+        enforces x-required-permissions, current membership and field policy.
+    browserSession:
+      type: apiKey
+      in: cookie
+      name: audit_session
+      description: Bounded authenticated human session; recheck membership and authorization
+        version per operation.

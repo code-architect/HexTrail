@@ -83,6 +83,35 @@ The system should:
 
 ## 5. Functional Requirements
 
+### Requirement scenarios and verification ownership
+
+The scenarios below make each requirement testable. The M01 contract checks
+are assigned to the contract suite; runtime cases belong to the milestone
+that implements the behavior. Section 9's V-cases are the stable case IDs;
+test function names will be added there when those suites are implemented.
+
+| Requirement | User scenario | Failure scenario | Acceptance check | Test owner / case |
+|---|---|---|---|---|
+| FR-01 | Producer submits a valid event with scope, stable ID, time, actor, action, resource and payload and receives a clear validation result. | Missing or malformed required data is rejected without acceptance; prohibited fields are not echoed in errors. | Valid fixture is accepted; each invalid fixture receives a field-safe validation error and creates no event. | M01 contract; M04 API, V11–V13 |
+| FR-02 | Producer credential resolves its tenant and permitted application. | Missing, invalid, revoked or mismatched scope is denied. | Valid credential resolves only its grants; caller-supplied mismatched tenant is rejected. | M03 identity; M04 API, V07–V10, V12 |
+| FR-03 | Producer receives a receipt after the event and processing intent are committed. | Database or intent-write failure prevents an accepted response. | Inject failure at each transaction write; otherwise receipt refers to durable event and intents. | M04 persistence/contract, V13–V17 |
+| FR-04 | Producer retries an accepted key with identical content and gets the original receipt. | Same tenant/app/event ID with changed content returns conflict. | Replay yields one record and stable receipt; changed bytes conflict; distinct scope is independent. | M04 idempotency/concurrency, V14–V17 |
+| FR-05 | Authorized user accesses event, export, archive, proof or replay within granted scope. | Missing context or cross-tenant/object access is denied. | Tenant A cannot read, export, replay or mutate Tenant B data across each listed resource. | M03/M04 security; V08–V10, V15 |
+| FR-06 | Auditor searches permitted events with bounded filters and pagination. | Invalid bounds, unauthorized scope or unsupported filters are rejected. | Results and continuation are stable, bounded, and limited to authorized tenant/app scope. | M04 query/contract; V11, V15 |
+| FR-07 | Auditor exports authorized search results and the access is audited. | Unauthorized, oversized or malformed export is denied or bounded without leaking other records. | CSV rows match authorized query scope; export audit record is written; injection-safe cells are produced. | M10 export/security; V07–V10 |
+| FR-08 | Auditor views acceptance, archive and proof status for an event independently. | Missing or unauthorized event reference does not expose status. | Status response reports each stage separately, including pending and unknown states. | M04/M06 contracts and API; V12, V26 |
+| FR-09 | Archive processing continues for committed events while proof provider is unavailable. | Archive destination failure remains visible and recoverable without changing accepted event data. | With proof endpoint unavailable, archive completes independently; archive failure can resume without duplicate object. | M05/M07 archive; V18–V23, V28–V31 |
+| FR-10 | Operator recovery resumes due work from durable checkpoints and reconciles uncertain outcomes. | Exhausted transient retries are visible; uncertain chain outcome is not blindly resubmitted. | Inject transient and ambiguous failures; completed stages are skipped and proof state is reconciled before retry. | M05/M06/M09 recovery; V18–V31 |
+| FR-11 | Tenant administrator configures tenant-specific retention and access policy. | Invalid policy or unauthorized policy change is rejected; held data is not removed by retention. | Policy applies only to its tenant; legal hold and policy version are honored. Lifecycle semantics remain an open decision. | M03/M11 policy; V07–V10, V52 |
+| FR-12 | Authorized administrator creates, suspends, resumes or revokes tenant/application access. | Unauthorized or invalid transition is denied and has no partial effect. | Each allowed transition changes effective access and emits an audit record; revoked access fails closed. | M03 administration; V07–V10 |
+| FR-13 | Operator inspects retry, failed-stage and dead-letter work and requests scoped replay with a reason. | Unauthorized, unscoped or reasonless replay is rejected. | Inspection is scoped; replay records actor/reason and does not duplicate completed side effects. | M05 operations; V18–V23 |
+| FR-14 | Operator configures storage, queue and proof destinations for an installation. | Missing, invalid or unavailable required configuration prevents readiness or fails closed at use. | Valid configuration selects intended adapters; invalid config is reported without exposing secrets. Format and secret-provider choices remain open. | M02 config/probes; V02–V06 |
+
+### Requirement priorities
+
+FR-01–FR-10 are **P0**. FR-11–FR-14 are **P1**. The priority labels and
+requirement intent are unchanged from the review draft.
+
 ### FR-01 — Audit Event Envelope [P0]
 
 The system must accept an audit event containing:

@@ -1,0 +1,9 @@
+{
+  "event_ref": "e_01EXAMPLE",
+  "receipt_id": "r_01EXAMPLE",
+  "event_id": "evt-042",
+  "app_id": "payroll",
+  "accepted_at": "2026-12-20T00:00:01.000000Z",
+  "acceptance": "ACCEPTED",
+  "status_url": "/v1/events/e_01EXAMPLE/status"
+}

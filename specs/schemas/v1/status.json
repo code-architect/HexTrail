@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "status v1",
+  "type": "object",
+  "properties": {
+    "event_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+    },
+    "acceptance": {
+      "const": "ACCEPTED"
+    },
+    "event_archive": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "WRITING",
+        "ARCHIVED",
+        "RETRY_DUE",
+        "FAILED",
+        "QUARANTINED",
+        "EXPIRED"
+      ]
+    },
+    "manifest_archive": {
+      "type": "string",
+      "enum": [
+        "WAITING_FOR_SEAL",
+        "PENDING",
+        "WRITING",
+        "ARCHIVED",
+        "RETRY_DUE",
+        "FAILED",
+        "QUARANTINED",
+        "EXPIRED"
+      ]
+    },
+    "local_evidence": {
+      "type": "string",
+      "enum": [
+        "WAITING_FOR_SEQUENCE",
+        "CHAINED",
+        "SEALED",
+        "HELD"
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "WAITING_FOR_SEAL",
+            "READY",
+            "SIGNED",
+            "SUBMITTED",
+            "MINED",
+            "CONFIRMED",
+            "RECONCILE",
+            "REORGED"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "SUCCESS",
+            "FAILED",
+            "UNKNOWN"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f/\\\\]+$"
+        },
+        "last_checked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,6})?(?:Z|[+-]\\d\\d:\\d\\d)$"
+        }
+      },
+      "required": [
+        "state",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "verification": {
+      "$ref": "verification.json"
+    }
+  },
+  "required": [
+    "event_ref",
+    "acceptance",
+    "event_archive",
+    "manifest_archive",
+    "local_evidence",
+    "provider",
+    "verification"
+  ],
+  "additionalProperties": false
+}

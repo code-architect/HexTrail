@@ -2,9 +2,9 @@
 
 ## Current position
 
-M00 is verified. Next task: **M01.01**, select and record the delivery track
-and convert the accepted requirements into versioned contracts. No application
-code was created during M00.
+M00 is verified. M01.01–M01.03 are complete; next task: **M01.04**, write
+the machine-readable role/permission matrix and state transition fixtures.
+No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
 
@@ -46,7 +46,56 @@ Result: M00.01–M00.05 complete; current inventory supports the checkpoint.
 M02 runtime limitation is recorded, not treated as an M00 failure. No tests
 were expected or run for this read-only inventory milestone.
 
-## M01 · Make requirements executable — PENDING
+## M01 · Make requirements executable — IN_PROGRESS
+
+### M01.01 — Requirements scenarios and ownership — VERIFIED
+
+- Confirmed local development/evaluation as the selected track; recorded
+  already in DECISIONS.md and retained cloud staging as opt-in.
+- Added scenario, failure case, acceptance check and milestone/test owner for
+  FR-01–FR-14 in REQUIREMENTS.md. Preserved priorities and open decisions.
+- Mapped requirements to section 9 V-case IDs and named owning test suites;
+  concrete test function names will be recorded when those suites are built.
+- Check: `git diff --check` clean after edits. No runtime tests exist yet and
+  M01.01 is a requirements-document change; no tests were run.
+
+### M01.02 — Architecture baseline — VERIFIED
+
+- Reviewed existing module/port boundaries and added section 4.0 with selected
+  MySQL/Floci/Anvil adapters, trust boundaries, transaction units and recovery
+  sources. Existing format and tenant isolation behavior remain as selected
+  by D03/D04; this task introduces no behavioral redesign.
+- Added focused acceptance, background and recovery authority diagrams.
+  Corrected worker/storage roles and showed manifest/anchor jobs separately.
+  Documented the independent payload path and independent validation of fencing.
+- Manual review against the M01.02 checklist: all requested topics present.
+  `git diff --check` exit 0. Diagrams were source-reviewed, not rendered.
+
+### M01.03 — Versioned API and schemas — VERIFIED (static contracts)
+
+- Owner: Codex; checkpoint date 2026-12-21; branch `master`, base `0e1ee90`.
+  Prior working edits to README.md and other milestone files were preserved.
+- Added `specs/openapi.yaml`: 41 operations, identity/permission requirements,
+  response status codes, redaction and idempotency semantics, browser session
+  and CSRF contracts. Added 28 versioned JSON schemas covering event, receipt,
+  error, job, manifest, proof, status, queries and administration.
+- Added 14 synthetic fixtures with declared outcomes, including invalid data,
+  incompatible version, duplicate keys and cross-tenant scope. Manifest/proof
+  fixtures are structural only; independent vectors remain M01.05 work.
+- Added compatibility and semantic validation rules in `specs/README.md` and
+  reproducible local checker `scripts/check_contracts.py`.
+- V11 initial schema checks: `python scripts/check_contracts.py` exit 0,
+  28 schemas / 41 operations / 14 fixtures passed. Checks cover JSON Schema
+  validity, local references, unique operation IDs, path parameters and
+  fixture outcomes. `git diff --check` exit 0.
+  Sanitized local output: `artifacts/m01-contracts/static-check.txt` (ignored).
+- Limitations: no full OpenAPI specification validator or diagram renderer
+  installed/run; no runtime HTTP, tenant isolation, replay, persistence or
+  cryptographic verification claimed. Check dependencies must be locked in
+  M02. Role/state fixtures (M01.04), independent vectors (M01.05) and full
+  examples/route walkthrough (M01.08) remain required for the M01 gate.
+- Next exact task: M01.04; read `PLANS.md` sections 4.3–4.5 and implement
+  the permission and transition fixtures before application scaffolding.
 
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
@@ -66,5 +115,6 @@ All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
 
 ## Working tree
 
-M00 leaves only the intended `.gitignore` and `PROGRESS.md` edits. No
-application source, migrations or tests have been added.
+Current changes include M01 requirements, architecture and progress updates,
+new `specs/` contracts and `scripts/check_contracts.py`, plus the pre-existing
+README.md edit. No application source or migrations have been added.

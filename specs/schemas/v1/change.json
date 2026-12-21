@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "change v1",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROVISIONING",
+        "ACTIVE",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    }
+  },
+  "required": [
+    "reason",
+    "expected_version",
+    "status"
+  ],
+  "additionalProperties": false
+}

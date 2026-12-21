@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "job_id": "j_demo",
+  "stage": "ARCHIVE_EVENT",
+  "dispatch_generation": 0,
+  "correlation_id": "req-demo"
+}
