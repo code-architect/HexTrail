@@ -13,6 +13,12 @@ The [M01.06 threat model](../docs/security/threat-model.md) links the specified
 controls and trust assumptions to harmful outcomes and planned verification
 cases, including the limits of local anchoring and privileged recovery.
 
+The [M01.07 local profile and support matrix](../docs/local-profile.md) records
+selected components, deferred optional profiles and qualification status.
+`fixtures/v1/local-profile.json` and `fixtures/v1/local-performance.json` are
+versioned specifications for the future local runner, not application settings
+or measurements. Service targets remain unset pending D07 measurement/approval.
+
 ## Frozen canonicalization and proofs (M01.05)
 
 The normative local profile is in [canonicalization-v1.md](canonicalization-v1.md)

@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "id": "local-performance-v1",
+  "status": "SPECIFIED",
+  "owner_role": "platform",
+  "planned_gate": "M11 V48; repeat selected deployment measurements separately",
+  "profile": "local-evaluation-v1",
+  "seed": 20261221,
+  "isolation": {
+    "unique_compose_project_per_run": true,
+    "synthetic_data_only": true,
+    "dev_chain_only": true,
+    "credentials": "Protected generated per-tenant/app producer, read/export/verify and service credentials; never stored in this fixture or reports."
+  },
+  "dataset": {
+    "installation_id": "inst-performance",
+    "tenant_ids": [
+      "tenant-perf-a",
+      "tenant-perf-b",
+      "tenant-perf-c"
+    ],
+    "app_ids_per_tenant": [
+      "payroll",
+      "inventory"
+    ],
+    "initial_single_tenant_events": 10000,
+    "preloaded_events_per_tenant": 10000,
+    "preloaded_events_per_app": 5000,
+    "three_tenant_preload_total": 30000,
+    "event_ids": "Counter per tenant/app; deliberately reuse the same external IDs across scopes.",
+    "timestamps": "Valid explicit-offset microsecond event times within the fixed run query window; preserve original requests for retries."
+  },
+  "request_sizes": {
+    "unit": "Complete UTF-8 JSON HTTP body bytes, excluding headers",
+    "classes": [
+      {
+        "id": "small",
+        "target_bytes": 1024,
+        "share_percent": 80
+      },
+      {
+        "id": "medium",
+        "target_bytes": 16384,
+        "share_percent": 15
+      },
+      {
+        "id": "near_limit",
+        "target_bytes": 261120,
+        "share_percent": 5
+      }
+    ],
+    "generator_rule": "Use seeded synthetic schema-valid values and string filler; measure serialized UTF-8 bytes. Do not truncate fields or silently shrink the near-limit class."
+  },
+  "workload": {
+    "operation_mix_percent": {
+      "new_submission": 70,
+      "identical_retry": 10,
+      "scoped_read": 15,
+      "evidence_check": 5
+    },
+    "identical_retry_rule": "Select a previously accepted tuple and resend original input with the same credential scope; compare stored receipt after every processing state.",
+    "evidence_check_rule": "Use explicit proof:verify grant; measure local and provider evidence separately. Full fixture requires the implemented M11 path, not stubs.",
+    "normal_tenant_share_percent": [
+      34,
+      33,
+      33
+    ],
+    "noisy_tenant_share_percent": [
+      70,
+      15,
+      15
+    ],
+    "app_share_percent": [
+      50,
+      50
+    ],
+    "concurrent_exports": 1,
+    "export_rule": "Explicit scoped export grant; reuse bounded filters and field policy; at most 5000 rows/10 MiB, with start/outcome audit."
+  },
+  "schedule": {
+    "correctness_first_clients": 1,
+    "warmup_seconds": 120,
+    "warmup_requests_per_second": 1,
+    "baseline_seconds": 300,
+    "baseline_requests_per_second": 5,
+    "ramp_requests_per_second": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "ramp_step_seconds": 300,
+    "stable_trials": 3,
+    "stable_trial_seconds": 300,
+    "burst_seconds": 60,
+    "burst_rate_multiplier": 2,
+    "soak_seconds": 1800,
+    "sustainable_rate": "Select only after stable backlog/resource and receipt reconciliation evidence; never infer from the configured offered rate.",
+    "rate_rule": "Cap every phase at safety limits. Report actual offered/completed rate and mark an interrupted phase incomplete."
+  },
+  "faults": {
+    "controlled_destinations": [
+      "object_archive",
+      "proof_rpc",
+      "object_archive_and_proof_rpc"
+    ],
+    "unavailable_seconds": 60,
+    "drain_observation_seconds_max": 600,
+    "rule": "Block only the selected test adapter/proxy route in the isolated project. Do not stop shared host/cloud services or impair the whole emulator unintentionally. Reconcile/drain or explicitly hold before the next fault."
+  },
+  "safety": {
+    "offered_requests_per_second_max": 100,
+    "in_flight_requests_max": 64,
+    "unique_accepted_events_including_preload_max": 250000,
+    "run_data_growth_bytes_max": 21474836480,
+    "host_and_container_data_volume_free_bytes_min": 10737418240,
+    "duration_seconds_max": 7200,
+    "rule": "Preflight limits in both host and container data storage; reject an insufficient profile. Stop on a data mismatch, unsafe resource pressure, limit breach or deadline. Record partial results; an incomplete 30-minute soak does not pass V48."
+  },
+  "required_run_metadata": [
+    "revision",
+    "dataset_seed",
+    "profile_id",
+    "OS",
+    "CPU_model_architecture_and_count",
+    "RAM",
+    "storage_type",
+    "host_free_disk",
+    "container_volume_free_disk",
+    "Docker_CPU_RAM_disk_limits",
+    "tool_image_and_package_versions",
+    "DB_settings",
+    "worker_counts_and_pools",
+    "load_generator_location",
+    "UTC_start_end",
+    "configured_and_actual_phase_rates",
+    "local_chain_mining_and_confirmation_settings"
+  ],
+  "measurements": [
+    "offered_vs_completed_throughput_by_operation_and_tenant",
+    "HTTP_accept_search_export_p50_p95_p99",
+    "commit_to_archive_seal_verification_p50_p95_p99",
+    "backlog_count_oldest_age_growth_and_drain_time",
+    "tenant_fairness_and_error_rates",
+    "CPU_RAM_disk_connections_lock_wait_deadlocks",
+    "scoped_unique_key_receipt_archive_manifest_registry_reconciliation",
+    "every_rejection_duplicate_hold_and_unresolved_effect"
+  ],
+  "success_rule": "All accepted keys reconcile after drain; no unexplained loss, duplicate logical effect, foreign data or fabricated verification. Report actual sustainable values and variance; do not claim SLA/capacity/RPO/RTO from provisional defaults.",
+  "service_targets": {
+    "throughput": null,
+    "latency": null,
+    "availability": null,
+    "RPO": null,
+    "RTO": null
+  },
+  "artifacts": "Ignored artifacts/<run-id>/M11/ with sanitized configuration, metrics and reconciliation summary; protected customer/backup/credential material is excluded.",
+  "execution_status": "NOT_RUN"
+}

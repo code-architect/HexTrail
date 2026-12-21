@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "id": "local-evaluation-v1",
+  "status": "SELECTED",
+  "track": "local",
+  "source": "PLANS.md sections 2, 4.5, 8; DECISIONS.md M01.07",
+  "task_scope": [
+    "M00-M11",
+    "M12.01-M12.05",
+    "M14.01-M14.04",
+    "M15.01-M15.04",
+    "M15.09-M15.10"
+  ],
+  "live_cloud_selected": false,
+  "external_chain_selected": false,
+  "real_recipients_selected": false,
+  "automatic_purge": false,
+  "data": "synthetic_only",
+  "network": {
+    "api_bind": "127.0.0.1",
+    "api_port": 8080,
+    "dependencies": "private_compose_network",
+    "host_docker_socket_in_app_or_emulator": false,
+    "dashboard_binds": {
+      "grafana": "127.0.0.1:3000",
+      "jaeger": "127.0.0.1:16686"
+    }
+  },
+  "source_mapping": {
+    "package": "src/audit_system",
+    "domain": "src/audit_system/domain",
+    "application": "src/audit_system/application",
+    "ports": "src/audit_system/application/ports",
+    "decision": "D10"
+  },
+  "required_components": [
+    {
+      "id": "application",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M02",
+      "readiness_dependencies": [
+        "writer_database",
+        "required_identity_config",
+        "writer_authority"
+      ],
+      "planned_cases": [
+        "V02",
+        "V03",
+        "V06"
+      ]
+    },
+    {
+      "id": "mysql",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M02",
+      "readiness_dependencies": [],
+      "planned_cases": [
+        "V06",
+        "V13",
+        "V16",
+        "V17"
+      ]
+    },
+    {
+      "id": "floci",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M02",
+      "readiness_dependencies": [],
+      "planned_cases": [
+        "V04",
+        "V05",
+        "V28",
+        "V29"
+      ]
+    },
+    {
+      "id": "anvil",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M02",
+      "readiness_dependencies": [],
+      "planned_cases": [
+        "V05",
+        "V32",
+        "V34",
+        "V37"
+      ]
+    },
+    {
+      "id": "local_identity",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M03",
+      "readiness_dependencies": [
+        "writer_database",
+        "required_identity_config"
+      ],
+      "planned_cases": [
+        "V07",
+        "V08",
+        "V09",
+        "V10"
+      ]
+    },
+    {
+      "id": "delivery_roles",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M05",
+      "readiness_dependencies": [
+        "writer_database",
+        "stage_required_destination"
+      ],
+      "planned_cases": [
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22"
+      ]
+    },
+    {
+      "id": "event_and_manifest_archive",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M07",
+      "readiness_dependencies": [
+        "writer_database",
+        "object_destination",
+        "required_decryption_config"
+      ],
+      "planned_cases": [
+        "V28",
+        "V29",
+        "V30",
+        "V31"
+      ]
+    },
+    {
+      "id": "local_anchoring",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M08",
+      "readiness_dependencies": [
+        "writer_database",
+        "local_signer",
+        "qualified_local_deployment"
+      ],
+      "planned_cases": [
+        "V32",
+        "V33",
+        "V34",
+        "V35",
+        "V36",
+        "V37"
+      ]
+    },
+    {
+      "id": "observability",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M11",
+      "readiness_dependencies": [],
+      "planned_cases": [
+        "V47",
+        "V48",
+        "V50"
+      ]
+    },
+    {
+      "id": "isolated_recovery",
+      "selected": true,
+      "status": "PENDING",
+      "from": "M11",
+      "readiness_dependencies": [
+        "isolated_target",
+        "available_recovery_sources"
+      ],
+      "planned_cases": [
+        "V51",
+        "V58",
+        "V59",
+        "V62"
+      ]
+    }
+  ],
+  "observability": {
+    "from": "M11",
+    "planned_compose_profile": "obs",
+    "components": [
+      "otel",
+      "prometheus",
+      "grafana",
+      "jaeger"
+    ],
+    "failure_policy": "Telemetry export failure does not roll back acceptance; expose safe alerts/diagnostics through surviving controls."
+  },
+  "optional_profiles": [
+    {
+      "id": "alternate_aws_emulator",
+      "name": "Alternate local AWS emulator",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M02",
+      "reason": "Floci is the selected reference; a second emulator adds an unqualified compatibility path.",
+      "planned_cases_if_selected": [
+        "V04",
+        "V05",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "V29",
+        "V30",
+        "V31"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "local_tls",
+      "name": "Nginx and local TLS",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M02",
+      "reason": "Loopback HTTP is sufficient for synthetic evaluation; no host trust-root installation is selected.",
+      "planned_cases_if_selected": [
+        "V45",
+        "V46"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "oidc",
+      "name": "Keycloak or another OIDC IdP",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M03",
+      "reason": "Local synthetic sessions and scoped tokens are selected; external federation/MFA requires D03.",
+      "planned_cases_if_selected": [
+        "V09",
+        "V45",
+        "V55"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "redis",
+      "name": "Redis for cache or limits",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M04",
+      "reason": "SQL remains authoritative; cache/limit complexity is deferred until measurement.",
+      "planned_cases_if_selected": [
+        "V08",
+        "V09",
+        "V48"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "kafka",
+      "name": "Kafka or Redpanda producer",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M05",
+      "reason": "HTTP producer ingestion is the selected first interface.",
+      "planned_cases_if_selected": [
+        "V12",
+        "V17",
+        "V18",
+        "V21"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "policy_enrichment",
+      "name": "Policy enrichment",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M06",
+      "reason": "Producer bytes stay immutable; no enrichment rules/provider are selected.",
+      "planned_cases_if_selected": [
+        "V12",
+        "V26",
+        "V52"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "async_export",
+      "name": "Large asynchronous export",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M10",
+      "reason": "The selected export is synchronous and bounded; no large-output storage path is selected.",
+      "planned_cases_if_selected": [
+        "V41",
+        "V43"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "websocket_status",
+      "name": "WebSocket status updates",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M10",
+      "reason": "Bounded polling is selected; no demonstrated need for subscriptions.",
+      "planned_cases_if_selected": [
+        "V08",
+        "V09",
+        "V39",
+        "V44"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "extra_log_search_mail",
+      "name": "Loki, Alloy, Mailpit or OpenSearch",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M11",
+      "reason": "Core observability is selected separately; additional search/mail sinks and real recipients are deferred.",
+      "planned_cases_if_selected": [
+        "V46",
+        "V47"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "local_kubernetes",
+      "name": "Local Kubernetes rehearsal",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M12",
+      "reason": "Compose is the reference local environment; no extra host cluster is required.",
+      "planned_cases_if_selected": [
+        "V53",
+        "V54"
+      ],
+      "runtime_flag": null
+    },
+    {
+      "id": "alternate_chain_archive",
+      "name": "Different chain or archive backend",
+      "selected": false,
+      "status": "DEFERRED",
+      "revisit_after": "M12",
+      "reason": "Anvil and Floci S3 are selected; every alternate requires adapter, migration and contract evidence.",
+      "planned_cases_if_selected": [
+        "V26",
+        "V30",
+        "V34",
+        "V51"
+      ],
+      "runtime_flag": null
+    }
+  ],
+  "activation_rule": "Before selecting an optional profile, record its setting/flag, role-specific readiness/failure policy, cost, independent CI suite and removal/migration path. None of these flags exists in application configuration yet.",
+  "runtime_defaults": {
+    "request_bytes_max": 262144,
+    "nesting_depth_max": 16,
+    "identifier_chars_min": 1,
+    "identifier_chars_max": 128,
+    "search_default_rows": 50,
+    "search_max_rows": 200,
+    "search_window_days_max": 31,
+    "cursor_lifetime_seconds": 900,
+    "csv_rows_max": 5000,
+    "csv_encoded_bytes_max": 10485760,
+    "partition_scheme": 1,
+    "partition_id": 0,
+    "seal_events": 100,
+    "seal_deadline_seconds": 30,
+    "lease_seconds": 30,
+    "lease_renewal_seconds": 10,
+    "queue_visibility_seconds": 60,
+    "failed_attempts_per_generation_max": 8,
+    "retry_jitter_seconds_max": 300,
+    "sweeper_interval_seconds": 5,
+    "sweeper_page_rows": 100,
+    "chain_id": 31337,
+    "confirmation_blocks_including_inclusion": 2,
+    "retry_backoff_rule": "Full jitter from 0 to min(300, 2**(failed_attempt-1)) seconds; persist due time; provider observation cadence is separate."
+  },
+  "defaults_status": "PROVISIONAL_LOCAL_PARAMETERS_NOT_MEASURED_SERVICE_TARGETS",
+  "runtime_qualification": "NOT_RUN"
+}

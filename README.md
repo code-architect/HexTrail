@@ -41,7 +41,7 @@ The project is not intended to store customer payloads on a public blockchain. T
 - REQUIREMENTS.md — product requirements and acceptance criteria.
 - AGENTS.md — repository instructions for coding agents.
 - [PROGRESS.md](PROGRESS.md) — verified implementation progress and the next task.
-- [DECISIONS.md](DECISIONS.md0 — recorded architecture and product decisions.
+- [DECISIONS.md](DECISIONS.md) — recorded architecture and product decisions.
 
 Some documents may not yet exist in the repository. Check the project status before relying on them.
 

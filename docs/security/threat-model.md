@@ -168,10 +168,10 @@ the recovery record must account for that transaction and its nonce/outcome.
 | Measured limits, support matrix and selected profiles / platform owner | D02/D07 and M01.07 define tested versions and fixture profile. M11 provides local load/fault evidence; selected live environments need their own evidence. |
 | Named owners, contact and artifact distribution / release owner | D01/D09 and M15 require actual release ownership, license/distribution choice and a trusted handoff. Role labels here are not named deployment approval. |
 
-Decision-label follow-up for M01.07: the plan's D01 denotes scope/publication,
-while DECISIONS.md D01 currently denotes package/module naming. Publication and
-license remain open in REQUIREMENTS.md section 8. Reconcile this reference
-without overwriting either decision or implying distribution approval.
+M01.07 resolved the decision labels: the plan's D01 maps to SCOPE-01 in
+DECISIONS.md; the earlier package/module D01 remains historical, with active
+source placement in D10. Publication and license remain open in REQUIREMENTS.md
+section 8. The crosswalk supplies neither publication nor distribution approval.
 
 ## Review and evidence procedure
 

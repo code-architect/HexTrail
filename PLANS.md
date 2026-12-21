@@ -142,6 +142,11 @@ The review draft PRD v0.1 defines FR-01 through FR-14. The six diagrams supply t
 
 ## 4. Build contracts
 
+M01.07 decision D10 maps the original `audit_platform` template to the
+`audit_system` locations required by AGENTS.md, including ports under
+`application/`. The location table below reflects that mapping; responsibilities
+and frozen event/proof contracts are unchanged.
+
 ### 4.1 Repository and code boundaries
 
 Use these paths for a new implementation. If equivalent paths already exist, map them in `ARCHITECTURE.md` and reuse them. Create each file with its first behavior. Never generate an empty tree simply to match this table.
@@ -150,12 +155,12 @@ Use these paths for a new implementation. If equivalent paths already exist, map
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` if used | Shared coding rules and entry points to this plan. Keep one canonical rule set. |
 | `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `PROGRESS.md` | Product contract, dependency diagram, decisions, execution history |
-| `src/audit_platform/domain/` | Event, policy, tenant, chain, batch, proof and lifecycle rules |
-| `src/audit_platform/application/` | Ingestion, query, export, administration, jobs, archive, seal, anchor, reconcile, verify and recovery use cases |
-| `src/audit_platform/ports/` | Typed inbound commands and outbound protocols owned by the core |
-| `src/audit_platform/adapters/inbound/` | HTTP blueprints, validation models, CLI, UI, queue and timer entry points |
-| `src/audit_platform/adapters/outbound/` | SQLAlchemy, boto3, Web3.py, signer, identity, config, storage and telemetry integrations |
-| `src/audit_platform/bootstrap/` | Settings, wiring, application factory, init, process launch and health checks |
+| `src/audit_system/domain/` | Event, policy, tenant, chain, batch, proof and lifecycle rules |
+| `src/audit_system/application/` | Ingestion, query, export, administration, jobs, archive, seal, anchor, reconcile, verify and recovery use cases |
+| `src/audit_system/application/ports/` | Typed inbound commands and outbound protocols owned by the core |
+| `src/audit_system/adapters/inbound/` | HTTP blueprints, validation models, CLI, UI, queue and timer entry points |
+| `src/audit_system/adapters/outbound/` | SQLAlchemy, boto3, Web3.py, signer, identity, config, storage and telemetry integrations |
+| `src/audit_system/bootstrap/` | Settings, wiring, application factory, init, process launch and health checks |
 | `migrations/`, `contracts/`, `specs/` | Alembic revisions, Solidity/Forge project, OpenAPI, schemas, error codes and immutable test vectors |
 | `tests/` | Unit, architecture, integration, contract, concurrency, E2E, security, recovery, performance and upgrade suites |
 | `scripts/`, `ops/`, `infra/` | Windows entry points, dashboards, runbooks, Terraform modules, environment roots and Helm chart |

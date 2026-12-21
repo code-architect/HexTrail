@@ -347,16 +347,23 @@ signer and broadcast access; an acknowledgement from that writer is insufficient
 
 Use these paths for a new implementation. If equivalent paths already exist, map them in `ARCHITECTURE.md` and reuse them. Create each file with its first behavior. Never generate an empty tree simply to match this table.
 
+M01.07 decision D10 maps the original `audit_platform` template to
+`audit_system` and places core-owned ports within `application/`, as required
+by AGENTS.md. Layer responsibilities and frozen v1 formats are unchanged.
+The [local profile and support matrix](docs/local-profile.md) distinguishes
+selected components, provisional limits, observed tools and pending runtime
+qualification; its workload fixture contains no measured service targets.
+
 | Location relative to the repository root | Owner and contents |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` if used | Shared coding rules and entry points to this plan. Keep one canonical rule set. |
 | `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `PROGRESS.md` | Product contract, dependency diagram, decisions, execution history |
-| `src/audit_platform/domain/` | Event, policy, tenant, chain, batch, proof and lifecycle rules |
-| `src/audit_platform/application/` | Ingestion, query, export, administration, jobs, archive, seal, anchor, reconcile, verify and recovery use cases |
-| `src/audit_platform/ports/` | Typed inbound commands and outbound protocols owned by the core |
-| `src/audit_platform/adapters/inbound/` | HTTP blueprints, validation models, CLI, UI, queue and timer entry points |
-| `src/audit_platform/adapters/outbound/` | SQLAlchemy, boto3, Web3.py, signer, identity, config, storage and telemetry integrations |
-| `src/audit_platform/bootstrap/` | Settings, wiring, application factory, init, process launch and health checks |
+| `src/audit_system/domain/` | Event, policy, tenant, chain, batch, proof and lifecycle rules |
+| `src/audit_system/application/` | Ingestion, query, export, administration, jobs, archive, seal, anchor, reconcile, verify and recovery use cases |
+| `src/audit_system/application/ports/` | Typed inbound commands and outbound protocols owned by the core |
+| `src/audit_system/adapters/inbound/` | HTTP blueprints, validation models, CLI, UI, queue and timer entry points |
+| `src/audit_system/adapters/outbound/` | SQLAlchemy, boto3, Web3.py, signer, identity, config, storage and telemetry integrations |
+| `src/audit_system/bootstrap/` | Settings, wiring, application factory, init, process launch and health checks |
 | `migrations/`, `contracts/`, `specs/` | Alembic revisions, Solidity/Forge project, OpenAPI, schemas, error codes and immutable test vectors |
 | `tests/` | Unit, architecture, integration, contract, concurrency, E2E, security, recovery, performance and upgrade suites |
 | `scripts/`, `ops/`, `infra/` | Windows entry points, dashboards, runbooks, Terraform modules, environment roots and Helm chart |

@@ -2,9 +2,9 @@
 
 ## Current position
 
-M00 is verified. M01.01–M01.06 are complete; next task: **M01.07**, reconcile
-the decision log and record selected profiles, local performance fixture and
-support matrix, distinguishing approved values from local defaults.
+M00 is verified. M01.01–M01.07 are complete; next task: **M01.08**, check
+examples against schemas and route/role tables, walk the required success,
+failure and recovery flows, and record corrections before application code.
 No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
@@ -203,6 +203,52 @@ were expected or run for this read-only inventory milestone.
   selected/deferred profiles and distinguish local fixture/support defaults
   from values requiring deployment approval or measured evidence.
 
+### M01.07 — Decisions, profiles, workload and support — VERIFIED (specification)
+
+- Owner: Codex; checkpoint 2026-12-21T08:52:44Z; branch `master`, base
+  `86891d0`. Worktree was clean before this task; no source was moved or added.
+- Reconciled PLANS.md D01–D09 with DECISIONS.md through an explicit register.
+  SCOPE-01 supplies the plan's scope/publication decision while preserving
+  historical D01 package naming. Publication/license remains undecided.
+- D10 explicitly maps future source to AGENTS.md/constitution locations:
+  `src/audit_system/`, with ports in `application/ports/`. This supersedes only
+  the previous package/port placement, resolves the conflicting template and
+  updates PLANS.md/ARCHITECTURE.md tables. HTTP, tenant, event, canonicalization
+  and proof contracts are unchanged; M02 import/wiring checks must use D10.
+- Added `docs/local-profile.md`, `specs/fixtures/v1/local-profile.json` and
+  `specs/fixtures/v1/local-performance.json`. Ten required local components are
+  selected for implementation; all 11 optional profiles are explicitly off /
+  deferred with reasons, revisit milestones and activation checks. Flags are
+  not claimed to exist in application configuration.
+- The workload specification records seed, isolated three-tenant/two-app
+  dataset, body sizes, 70/10/15/5 operation mix, noisy-tenant split, baseline /
+  bounded ramp / trials / burst / 30-minute soak, controlled outages,
+  resource safety caps and required measurements/reconciliation. No dataset
+  generator, workload or benchmark ran. Service-target fields remain null.
+- The support matrix separates selected version families from exact pending
+  pins and historical M00/M01.05 host/tool observations. Docker's M00 failure
+  is not presented as a current check. Runtime compatibility remains unverified;
+  exact releases, image digests and full dependency lock belong to M02/first use.
+- Existing production choices (identity, real data/retention, external chain,
+  deployed providers, budgets, regional recovery and release ownership/rights)
+  have explicit later gates; none blocks synthetic offline/local development.
+  A working engine and capability/pin checks remain local M02 prerequisites.
+- V01 static/manual review against M01.07 and plan sections 2/4.5/8:
+  `python artifacts/m01-07/review.py` exit 0; verified decision IDs/crosswalk,
+  active path mapping, 10 selected components, 11 disabled optional profiles,
+  fixture arithmetic/bounds, unset targets, 20 local links and defined V-cases.
+  Evidence script/output: `artifacts/m01-07/review.py` and `review.txt` (ignored).
+  `git diff --check` exit 0.
+- No runtime, performance or production-support qualification was performed.
+  Unchanged identity/lifecycle/vector suites were not rerun for this document /
+  new-fixture-specification task. Linked the profile from architecture/specs
+  docs and closed the threat model's decision-label follow-up.
+- Next exact task: M01.08; use `python scripts/check_contracts.py` and
+  `node scripts/generate_vectors.mjs --check` with the documented dependencies,
+  then review success, conflicting retry, revoked user, failed destination and
+  DR gap against the full schema/route/permission/state contracts. The M01 gate
+  remains open until that walkthrough and its corrections are complete.
+
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
 threat model, decision log.
@@ -217,10 +263,14 @@ threat model, decision log.
 
 ## Open decisions
 
-All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
+Recorded in DECISIONS.md with the plan's D01–D09 crosswalk, SCOPE-01 and the
+active source mapping D10. Deployment-specific approvals remain pending at
+their recorded gates; none blocks the selected synthetic local work.
 
 ## Working tree
 
-M01.06 adds the threat model, links it from architecture/specification docs,
-and updates this ledger. No application source, schemas, fixtures or migrations
-were changed in this task.
+M01.07 updates decision/path documentation and adds local selection/workload
+fixture specifications and a support matrix. Existing API/role/proof fixtures,
+application source and migrations were not changed.
+An unrelated README.md link correction appeared during the task and was
+preserved without editing it.
