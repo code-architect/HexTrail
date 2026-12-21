@@ -1,0 +1,1734 @@
+{
+  "version": 1,
+  "guards": {
+    "current_grant": "Identity, membership, required permission and authorization version are current.",
+    "writer_authority": "Current writer epoch/lease is valid; stale writers cannot mutate.",
+    "expected_version": "Caller expected row version equals stored version.",
+    "reason": "A bounded nonempty safe reason is provided.",
+    "activation_ready": "Policy, tenant administrator and valid application grant exist.",
+    "new_grants": "Explicit resume does not reactivate revoked credentials; required new grants are present.",
+    "committed_subject": "Subject is already committed and scope loaded from its durable job.",
+    "lease": "Current unexpired job lease token/generation belongs to this worker.",
+    "no_security_hold": "No security hold blocks this stage.",
+    "object_verified": "Exact object version and expected digest verified, conditional write reconciled.",
+    "due": "Durable due time reached.",
+    "retry_budget": "Transient failure within 8 failed attempts per generation; persisted full-jitter backoff.",
+    "permanent_or_exhausted": "Permanent failure or bounded retry budget exhausted.",
+    "next_sequence": "Next contiguous partition sequence under head lock; gap blocks only this partition.",
+    "seal_ready": "Size or persisted deadline reached, nonempty ordered membership is complete.",
+    "saved_intent": "Validated immutable intent and unique nonce reservation durably saved.",
+    "saved_signed": "Exact encrypted signed bytes and transaction hash durably saved.",
+    "observation": "Append an immutable provider observation with source and time.",
+    "canonical_mined": "Successful receipt, registry mapping and block match on the approved network.",
+    "confirmation_policy": "Required canonical confirmations satisfied; keep observation history.",
+    "reorg_detected": "Previous canonical block changed; invalidate derived current verification, preserve history.",
+    "reconciled": "Inspect saved attempt, registry, transaction/receipt and canonical history before retry decision.",
+    "evidence_checked": "Validate individual evidence with supported rules and record components, source and policy.",
+    "external_checked": "Individual evidence and canonical receipt satisfy current verification policy.",
+    "expiry_authorized": "Explicit approved retention lifecycle action; automatic deletion disabled locally.",
+    "no_legal_hold": "No applicable active legal hold exists.",
+    "logical_identity": "Preserve original tenant, subject, logical stage and event bytes; increment execution generation only.",
+    "not_completed": "Target side effect is not already completed; reconcile uncertainty before replay.",
+    "hold_released": "Authorized explicit release with reason; preserve pending job and prior history.",
+    "credential_expired": "Credential/session expiry reached on trusted clock.",
+    "lease_expired": "Prior claim lease expired; increment fencing generation and reconcile possible effects.",
+    "grace_elapsed": "Sent but unfinished dispatch exceeds configured grace and job remains nonterminal.",
+    "privacy_safe": "No payload, credentials, signed bytes or provider internals in control audit.",
+    "restore_waiting": "Recorded state before hold was WAITING_FOR_SEQUENCE; no chain entry exists.",
+    "restore_chained": "Recorded state before hold was CHAINED; the original immutable link and membership remain valid.",
+    "assigned_stage": "Current service identity is authorized for exactly the loaded durable job stage."
+  },
+  "transactions": {
+    "access": "Expected-version access mutation, session/grant invalidation, control audit and downstream intent atomically.",
+    "accept": "Grant/status recheck, partition sequence, immutable event/receipt, initial statuses, two jobs and outbox atomically.",
+    "archive": "Claim/persist intent then I/O outside SQL; token-guarded archive receipt and result with successor intent atomically.",
+    "chain": "Scoped head lock, next sequence, immutable link/membership, head and stage completion atomically.",
+    "seal": "Scoped batch lock, immutable manifest/root/membership, head update and independent archive/anchor jobs atomically.",
+    "provider": "Intent and nonce saved before signing; signed bytes saved before broadcast; append observations and guarded state separately. External I/O outside SQL.",
+    "verify": "Append scoped report with policy, source and time; update projection atomically. No event mutation.",
+    "job": "Expected version or current lease token; job/attempt/result, due time, outbox and audit on replay atomically.",
+    "dispatch": "Claim transaction, publish outside SQL, token-guarded acknowledgement transaction.",
+    "expire": "Authorized expected-version lifecycle record, hold check and durable deletion intent; conditional object deletion outside SQL; retain commitment metadata.",
+    "hold": "Expected-version hold record, actor/reason and control audit atomically."
+  },
+  "retry_policies": {
+    "NONE": "No automatic repetition of the transition; duplicate current-state observations are no-ops.",
+    "IDEMPOTENT_RECONCILE": "Re-read durable state and destination; preserve logical identity, fence stale actors, bound failures to 8 attempts/generation with full jitter up to 300s.",
+    "EXPLICIT_REPLAY": "Scoped authorized reasoned replay increments execution generation and preserves immutable history; never reopens DONE.",
+    "OBSERVE_AGAIN": "Append a new timestamped report; bounded/rate-limited checks do not rewrite old reports."
+  },
+  "machines": {
+    "tenant": {
+      "states": [
+        "PROVISIONING",
+        "ACTIVE",
+        "SUSPENDED",
+        "RETIRED"
+      ],
+      "initial": "PROVISIONING",
+      "terminal": [
+        "RETIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "tenant.1",
+          "from": [
+            "PROVISIONING"
+          ],
+          "to": "ACTIVE",
+          "owner": "PLATFORM_ADMIN",
+          "permission": "tenant:lifecycle",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "activation_ready"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "tenant.2",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "SUSPENDED",
+          "owner": "PLATFORM_ADMIN",
+          "permission": "tenant:lifecycle",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "tenant.3",
+          "from": [
+            "SUSPENDED"
+          ],
+          "to": "ACTIVE",
+          "owner": "PLATFORM_ADMIN",
+          "permission": "tenant:lifecycle",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "new_grants"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "tenant.4",
+          "from": [
+            "SUSPENDED"
+          ],
+          "to": "RETIRED",
+          "owner": "PLATFORM_ADMIN",
+          "permission": "tenant:lifecycle",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "application": {
+      "states": [
+        "PROVISIONING",
+        "ACTIVE",
+        "SUSPENDED",
+        "RETIRED"
+      ],
+      "initial": "PROVISIONING",
+      "terminal": [
+        "RETIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "application.1",
+          "from": [
+            "PROVISIONING"
+          ],
+          "to": "ACTIVE",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "activation_ready"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "application.2",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "SUSPENDED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "application.3",
+          "from": [
+            "SUSPENDED"
+          ],
+          "to": "ACTIVE",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe",
+            "new_grants"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "application.4",
+          "from": [
+            "SUSPENDED"
+          ],
+          "to": "RETIRED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "credential": {
+      "states": [
+        "ACTIVE",
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "initial": "ACTIVE",
+      "terminal": [
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "credential.1",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "REVOKED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "credential.2",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "EXPIRED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "credential_expired"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition; preserve immutable history and identity. Rotation/replacement creates a new identity."
+    },
+    "session": {
+      "states": [
+        "ACTIVE",
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "initial": "ACTIVE",
+      "terminal": [
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "session.1",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "REVOKED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "session.2",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "EXPIRED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "credential_expired"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition; preserve immutable history and identity. Rotation/replacement creates a new identity."
+    },
+    "grant": {
+      "states": [
+        "ACTIVE",
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "initial": "ACTIVE",
+      "terminal": [
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "grant.1",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "REVOKED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "grant.2",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "EXPIRED",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "access",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "credential_expired"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition; preserve immutable history and identity. Rotation/replacement creates a new identity."
+    },
+    "acceptance": {
+      "states": [
+        "ABSENT",
+        "ACCEPTED"
+      ],
+      "initial": "ABSENT",
+      "terminal": [
+        "ACCEPTED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "acceptance.1",
+          "from": [
+            "ABSENT"
+          ],
+          "to": "ACCEPTED",
+          "owner": "PRODUCER",
+          "permission": "event:write",
+          "transaction": "accept",
+          "guards": [
+            "current_grant",
+            "writer_authority"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "event_archive": {
+      "states": [
+        "PENDING",
+        "WRITING",
+        "ARCHIVED",
+        "RETRY_DUE",
+        "FAILED",
+        "QUARANTINED",
+        "EXPIRED"
+      ],
+      "initial": "PENDING",
+      "terminal": [
+        "EXPIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "event_archive.1",
+          "from": [
+            "PENDING",
+            "RETRY_DUE"
+          ],
+          "to": "WRITING",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "event_archive.2",
+          "from": [
+            "WRITING"
+          ],
+          "to": "ARCHIVED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "event_archive.3",
+          "from": [
+            "WRITING"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "retry_budget",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "event_archive.4",
+          "from": [
+            "WRITING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "permanent_or_exhausted",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "event_archive.5",
+          "from": [
+            "WRITING"
+          ],
+          "to": "QUARANTINED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_event",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reason",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "event_archive.6",
+          "from": [
+            "WRITING"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "retry_budget"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "event_archive.7",
+          "from": [
+            "FAILED",
+            "QUARANTINED"
+          ],
+          "to": "PENDING",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:replay",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "logical_identity",
+            "not_completed",
+            "no_security_hold"
+          ],
+          "retry": "EXPLICIT_REPLAY"
+        },
+        {
+          "id": "event_archive.8",
+          "from": [
+            "ARCHIVED"
+          ],
+          "to": "EXPIRED",
+          "owner": "POLICY_WORKER",
+          "permission": "retention:expire",
+          "transaction": "expire",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "expiry_authorized",
+            "no_legal_hold"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "manifest_archive": {
+      "states": [
+        "WAITING_FOR_SEAL",
+        "PENDING",
+        "WRITING",
+        "ARCHIVED",
+        "RETRY_DUE",
+        "FAILED",
+        "QUARANTINED",
+        "EXPIRED"
+      ],
+      "initial": "WAITING_FOR_SEAL",
+      "terminal": [
+        "EXPIRED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "manifest_archive.1",
+          "from": [
+            "WAITING_FOR_SEAL"
+          ],
+          "to": "PENDING",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:seal_batch",
+          "transaction": "seal",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "seal_ready",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.2",
+          "from": [
+            "PENDING",
+            "RETRY_DUE"
+          ],
+          "to": "WRITING",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "manifest_archive.3",
+          "from": [
+            "WRITING"
+          ],
+          "to": "ARCHIVED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "object_verified",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.4",
+          "from": [
+            "WRITING"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "retry_budget",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.5",
+          "from": [
+            "WRITING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "permanent_or_exhausted",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.6",
+          "from": [
+            "WRITING"
+          ],
+          "to": "QUARANTINED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:archive_manifest",
+          "transaction": "archive",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reason",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "manifest_archive.7",
+          "from": [
+            "WRITING"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "retry_budget"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "manifest_archive.8",
+          "from": [
+            "FAILED",
+            "QUARANTINED"
+          ],
+          "to": "PENDING",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:replay",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "logical_identity",
+            "not_completed",
+            "no_security_hold"
+          ],
+          "retry": "EXPLICIT_REPLAY"
+        },
+        {
+          "id": "manifest_archive.9",
+          "from": [
+            "ARCHIVED"
+          ],
+          "to": "EXPIRED",
+          "owner": "POLICY_WORKER",
+          "permission": "retention:expire",
+          "transaction": "expire",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "expiry_authorized",
+            "no_legal_hold"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "local_evidence": {
+      "states": [
+        "WAITING_FOR_SEQUENCE",
+        "CHAINED",
+        "SEALED",
+        "HELD"
+      ],
+      "initial": "WAITING_FOR_SEQUENCE",
+      "terminal": [
+        "SEALED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "local_evidence.1",
+          "from": [
+            "WAITING_FOR_SEQUENCE"
+          ],
+          "to": "CHAINED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:chain_event",
+          "transaction": "chain",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "next_sequence",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "local_evidence.2",
+          "from": [
+            "CHAINED"
+          ],
+          "to": "SEALED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:seal_batch",
+          "transaction": "seal",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "seal_ready",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "local_evidence.3",
+          "from": [
+            "WAITING_FOR_SEQUENCE",
+            "CHAINED"
+          ],
+          "to": "HELD",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:hold",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "local_evidence.4",
+          "from": [
+            "HELD"
+          ],
+          "to": "WAITING_FOR_SEQUENCE",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:hold",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "hold_released",
+            "logical_identity",
+            "next_sequence",
+            "restore_waiting"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "local_evidence.5",
+          "from": [
+            "HELD"
+          ],
+          "to": "CHAINED",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:hold",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "hold_released",
+            "logical_identity",
+            "evidence_checked",
+            "restore_chained"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    },
+    "provider": {
+      "states": [
+        "WAITING_FOR_SEAL",
+        "READY",
+        "SIGNED",
+        "SUBMITTED",
+        "MINED",
+        "CONFIRMED",
+        "RECONCILE",
+        "REORGED"
+      ],
+      "initial": "WAITING_FOR_SEAL",
+      "terminal": [],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "provider.1",
+          "from": [
+            "WAITING_FOR_SEAL"
+          ],
+          "to": "READY",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "seal_ready",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.2",
+          "from": [
+            "READY"
+          ],
+          "to": "SIGNED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "saved_intent",
+            "saved_signed",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.3",
+          "from": [
+            "SIGNED"
+          ],
+          "to": "SUBMITTED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "saved_signed",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.4",
+          "from": [
+            "SUBMITTED"
+          ],
+          "to": "MINED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "canonical_mined",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.5",
+          "from": [
+            "MINED"
+          ],
+          "to": "CONFIRMED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "canonical_mined",
+            "confirmation_policy",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.6",
+          "from": [
+            "SIGNED",
+            "SUBMITTED",
+            "MINED",
+            "CONFIRMED"
+          ],
+          "to": "RECONCILE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.7",
+          "from": [
+            "MINED",
+            "CONFIRMED"
+          ],
+          "to": "REORGED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "reorg_detected",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.8",
+          "from": [
+            "REORGED"
+          ],
+          "to": "RECONCILE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:anchor_batch",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "no_security_hold",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider.9",
+          "from": [
+            "RECONCILE"
+          ],
+          "to": "SIGNED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "saved_signed",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "provider.10",
+          "from": [
+            "RECONCILE"
+          ],
+          "to": "SUBMITTED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "saved_signed",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "provider.11",
+          "from": [
+            "RECONCILE"
+          ],
+          "to": "MINED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "canonical_mined",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "provider.12",
+          "from": [
+            "RECONCILE"
+          ],
+          "to": "CONFIRMED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "canonical_mined",
+            "confirmation_policy",
+            "assigned_stage"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        }
+      ],
+      "terminal_condition": "No globally terminal state: append later observations or recovery work under explicit edges; preserve prior history."
+    },
+    "provider_outcome": {
+      "states": [
+        "PENDING",
+        "SUCCESS",
+        "FAILED",
+        "UNKNOWN"
+      ],
+      "initial": "PENDING",
+      "terminal": [],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "provider_outcome.1",
+          "from": [
+            "PENDING"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.2",
+          "from": [
+            "PENDING"
+          ],
+          "to": "SUCCESS",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.3",
+          "from": [
+            "PENDING"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.4",
+          "from": [
+            "UNKNOWN"
+          ],
+          "to": "SUCCESS",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.5",
+          "from": [
+            "UNKNOWN"
+          ],
+          "to": "FAILED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.6",
+          "from": [
+            "SUCCESS"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "provider_outcome.7",
+          "from": [
+            "FAILED"
+          ],
+          "to": "UNKNOWN",
+          "owner": "RUNTIME_WORKER",
+          "permission": "stage:reconcile",
+          "transaction": "provider",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "reconciled",
+            "observation",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "No globally terminal state: append later observations or recovery work under explicit edges; preserve prior history."
+    },
+    "verification": {
+      "states": [
+        "PENDING",
+        "LOCAL_VALID",
+        "VERIFIED",
+        "MISMATCH",
+        "INDETERMINATE",
+        "EVIDENCE_EXPIRED"
+      ],
+      "initial": "PENDING",
+      "terminal": [],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "verification.1",
+          "from": [
+            "PENDING",
+            "VERIFIED",
+            "MISMATCH",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "LOCAL_VALID",
+          "owner": "AUDITOR",
+          "permission": "proof:verify",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "evidence_checked"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.2",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "MISMATCH",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "VERIFIED",
+          "owner": "AUDITOR",
+          "permission": "proof:verify",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "external_checked"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.3",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "INDETERMINATE",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "MISMATCH",
+          "owner": "AUDITOR",
+          "permission": "proof:verify",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "evidence_checked"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.4",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "MISMATCH",
+            "EVIDENCE_EXPIRED"
+          ],
+          "to": "INDETERMINATE",
+          "owner": "AUDITOR",
+          "permission": "proof:verify",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "observation"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        },
+        {
+          "id": "verification.5",
+          "from": [
+            "PENDING",
+            "LOCAL_VALID",
+            "VERIFIED",
+            "MISMATCH",
+            "INDETERMINATE"
+          ],
+          "to": "EVIDENCE_EXPIRED",
+          "owner": "AUDITOR",
+          "permission": "proof:verify",
+          "transaction": "verify",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expiry_authorized"
+          ],
+          "retry": "OBSERVE_AGAIN"
+        }
+      ],
+      "terminal_condition": "No globally terminal state: append later observations or recovery work under explicit edges; preserve prior history."
+    },
+    "scheduler": {
+      "states": [
+        "READY",
+        "LEASED",
+        "DONE",
+        "RETRY_DUE",
+        "PARKED",
+        "HELD"
+      ],
+      "initial": "READY",
+      "terminal": [
+        "DONE"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "scheduler.1",
+          "from": [
+            "READY"
+          ],
+          "to": "LEASED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "job:execute",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "due",
+            "no_security_hold",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.2",
+          "from": [
+            "LEASED"
+          ],
+          "to": "DONE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "job:execute",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.3",
+          "from": [
+            "LEASED"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_WORKER",
+          "permission": "job:execute",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "retry_budget",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.4",
+          "from": [
+            "LEASED"
+          ],
+          "to": "PARKED",
+          "owner": "RUNTIME_WORKER",
+          "permission": "job:execute",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "permanent_or_exhausted",
+            "assigned_stage"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.5",
+          "from": [
+            "LEASED"
+          ],
+          "to": "RETRY_DUE",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired",
+            "retry_budget"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        },
+        {
+          "id": "scheduler.6",
+          "from": [
+            "RETRY_DUE"
+          ],
+          "to": "READY",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "due"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.7",
+          "from": [
+            "READY",
+            "LEASED",
+            "RETRY_DUE",
+            "PARKED"
+          ],
+          "to": "HELD",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:hold",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.8",
+          "from": [
+            "HELD"
+          ],
+          "to": "READY",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:hold",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "hold_released",
+            "not_completed",
+            "logical_identity"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "scheduler.9",
+          "from": [
+            "PARKED"
+          ],
+          "to": "READY",
+          "owner": "RECOVERY_OPERATOR",
+          "permission": "job:replay",
+          "transaction": "job",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "not_completed",
+            "logical_identity",
+            "no_security_hold"
+          ],
+          "retry": "EXPLICIT_REPLAY"
+        }
+      ],
+      "terminal_condition": "DONE is terminal for this logical stage. PARKED exhausts the current execution generation; explicit reasoned replay may create a new generation for unfinished work only."
+    },
+    "dispatch": {
+      "states": [
+        "PENDING",
+        "LEASED",
+        "SENT"
+      ],
+      "initial": "PENDING",
+      "terminal": [
+        "SENT"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "dispatch.1",
+          "from": [
+            "PENDING"
+          ],
+          "to": "LEASED",
+          "owner": "RUNTIME_RELAY",
+          "permission": "dispatch:publish",
+          "transaction": "dispatch",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "due"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "dispatch.2",
+          "from": [
+            "LEASED"
+          ],
+          "to": "SENT",
+          "owner": "RUNTIME_RELAY",
+          "permission": "dispatch:publish",
+          "transaction": "dispatch",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease",
+            "observation"
+          ],
+          "retry": "NONE"
+        },
+        {
+          "id": "dispatch.3",
+          "from": [
+            "LEASED"
+          ],
+          "to": "PENDING",
+          "owner": "RUNTIME_SCHEDULER",
+          "permission": "job:schedule",
+          "transaction": "dispatch",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "committed_subject",
+            "lease_expired"
+          ],
+          "retry": "IDEMPOTENT_RECONCILE"
+        }
+      ],
+      "terminal_condition": "SENT is terminal for this dispatch attempt only. Scanner may create a new PENDING successor dispatch for a nonterminal unfinished job after grace; preserve original SENT row and acknowledgement history."
+    },
+    "hold": {
+      "states": [
+        "ACTIVE",
+        "RELEASED"
+      ],
+      "initial": "ACTIVE",
+      "terminal": [
+        "RELEASED"
+      ],
+      "unspecified": "DENY",
+      "transitions": [
+        {
+          "id": "hold.1",
+          "from": [
+            "ACTIVE"
+          ],
+          "to": "RELEASED",
+          "owner": "TENANT_ADMIN",
+          "permission": "tenant:admin",
+          "transaction": "hold",
+          "guards": [
+            "current_grant",
+            "writer_authority",
+            "expected_version",
+            "reason",
+            "privacy_safe"
+          ],
+          "retry": "NONE"
+        }
+      ],
+      "terminal_condition": "Terminal states have no outgoing transition and immutable accepted facts/history are retained."
+    }
+  }
+}

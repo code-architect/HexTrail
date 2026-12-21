@@ -9,6 +9,8 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+from check_lifecycle import check_lifecycle
+
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "specs"
 
@@ -89,7 +91,8 @@ def main() -> None:
             format_checker=FormatChecker(),
         )
         assert validator.is_valid(read_json(path)) == case["schema_valid"], case["file"]
-    print(f"PASS: {len(documents)} schemas, {len(operation_ids)} operations, {len(cases)} fixtures; runtime authorization and evidence checks not run.")
+    roles, machines, auth_cases, transition_cases = check_lifecycle(SPECS, api)
+    print(f"PASS: {len(documents)} schemas, {len(operation_ids)} operations, {len(cases)} fixtures; {roles} roles, {machines} state machines, {auth_cases} authorization cases, {transition_cases} transition cases; runtime authorization and evidence checks not run.")
 
 
 if __name__ == "__main__":

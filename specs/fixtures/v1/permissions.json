@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "default": "DENY",
+  "grant_rule": "Role is an eligibility ceiling. Every permission still requires an explicit current grant; defaults are onboarding suggestions, never implicit authority.",
+  "context_rule": "Resolve identity, tenant/app, role, authorization version and request ID from trusted credentials/current grants. Repository scope and field policy are mandatory.",
+  "delegation_rule": "Tenant admins may grant only tenant roles and supported app permissions within their authority; no platform or runtime roles, self escalation, or implicit payload grants. Platform bootstrap grants only the first tenant administrator.",
+  "roles": {
+    "INSTALLATION_OPERATOR": {
+      "default_permissions": [
+        "installation:operate"
+      ],
+      "additional_permissions": [],
+      "context": "INSTALLATION"
+    },
+    "PLATFORM_ADMIN": {
+      "default_permissions": [
+        "platform:admin",
+        "tenant:lifecycle",
+        "tenant:bootstrap"
+      ],
+      "additional_permissions": [],
+      "context": "INSTALLATION"
+    },
+    "TENANT_ADMIN": {
+      "default_permissions": [
+        "tenant:admin"
+      ],
+      "additional_permissions": [],
+      "context": "TENANT"
+    },
+    "PRODUCER": {
+      "default_permissions": [
+        "event:write"
+      ],
+      "additional_permissions": [],
+      "context": "TENANT_APP"
+    },
+    "AUDITOR": {
+      "default_permissions": [
+        "event:read",
+        "proof:read"
+      ],
+      "additional_permissions": [
+        "event:export",
+        "payload:read",
+        "archive:read",
+        "proof:verify"
+      ],
+      "context": "TENANT_APP"
+    },
+    "RECOVERY_OPERATOR": {
+      "default_permissions": [
+        "job:read"
+      ],
+      "additional_permissions": [
+        "job:replay",
+        "job:reconcile",
+        "job:hold"
+      ],
+      "context": "TENANT_APP"
+    },
+    "RUNTIME_WORKER": {
+      "default_permissions": [],
+      "additional_permissions": [
+        "stage:archive_event",
+        "stage:chain_event",
+        "stage:seal_batch",
+        "stage:archive_manifest",
+        "stage:anchor_batch",
+        "stage:reconcile",
+        "stage:alert",
+        "job:execute"
+      ],
+      "context": "DURABLE_JOB"
+    },
+    "RUNTIME_RELAY": {
+      "default_permissions": [
+        "dispatch:publish"
+      ],
+      "additional_permissions": [],
+      "context": "DURABLE_JOB"
+    },
+    "RUNTIME_SCHEDULER": {
+      "default_permissions": [
+        "job:schedule"
+      ],
+      "additional_permissions": [],
+      "context": "DURABLE_JOB"
+    },
+    "POLICY_WORKER": {
+      "default_permissions": [],
+      "additional_permissions": [
+        "retention:expire"
+      ],
+      "context": "DURABLE_JOB"
+    }
+  },
+  "permissions": {
+    "installation:operate": {
+      "scope": "INSTALLATION",
+      "api": false
+    },
+    "platform:admin": {
+      "scope": "INSTALLATION",
+      "api": true
+    },
+    "tenant:lifecycle": {
+      "scope": "INSTALLATION",
+      "api": true
+    },
+    "tenant:bootstrap": {
+      "scope": "INSTALLATION",
+      "api": false
+    },
+    "tenant:admin": {
+      "scope": "TENANT",
+      "api": true
+    },
+    "event:write": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "event:read": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "proof:read": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "event:export": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "payload:read": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "archive:read": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "proof:verify": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "job:read": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "job:replay": {
+      "scope": "TENANT_APP",
+      "api": true
+    },
+    "job:reconcile": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "job:hold": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:archive_event": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:chain_event": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:seal_batch": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:archive_manifest": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:anchor_batch": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:reconcile": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "stage:alert": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "dispatch:publish": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "job:schedule": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "retention:expire": {
+      "scope": "TENANT_APP",
+      "api": false
+    },
+    "job:execute": {
+      "scope": "TENANT_APP",
+      "api": false
+    }
+  },
+  "worker_rule": "Use trusted durable job scope and service identity, never message-supplied tenant or the original user credential. At most one assigned stage; committed work may continue for suspended tenants unless held.",
+  "retention_rule": "POLICY_WORKER is disabled in the local profile; expiration requires an explicit authorized lifecycle action and cannot bypass any legal hold."
+}

@@ -1,0 +1,2228 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "tenant.1.allowed",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": true
+    },
+    {
+      "id": "tenant.1.missing_current_grant",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.1.missing_writer_authority",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.1.missing_expected_version",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "reason",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.1.missing_reason",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.1.missing_privacy_safe",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.1.missing_activation_ready",
+      "machine": "tenant",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.2.allowed",
+      "machine": "tenant",
+      "from": "ACTIVE",
+      "to": "SUSPENDED",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "tenant.3.allowed",
+      "machine": "tenant",
+      "from": "SUSPENDED",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "new_grants"
+      ],
+      "expected": true
+    },
+    {
+      "id": "tenant.3.missing_new_grants",
+      "machine": "tenant",
+      "from": "SUSPENDED",
+      "to": "ACTIVE",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.4.allowed",
+      "machine": "tenant",
+      "from": "SUSPENDED",
+      "to": "RETIRED",
+      "owner": "PLATFORM_ADMIN",
+      "permission": "tenant:lifecycle",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "application.1.allowed",
+      "machine": "application",
+      "from": "PROVISIONING",
+      "to": "ACTIVE",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "activation_ready"
+      ],
+      "expected": true
+    },
+    {
+      "id": "application.2.allowed",
+      "machine": "application",
+      "from": "ACTIVE",
+      "to": "SUSPENDED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "application.3.allowed",
+      "machine": "application",
+      "from": "SUSPENDED",
+      "to": "ACTIVE",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe",
+        "new_grants"
+      ],
+      "expected": true
+    },
+    {
+      "id": "application.4.allowed",
+      "machine": "application",
+      "from": "SUSPENDED",
+      "to": "RETIRED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "credential.1.allowed",
+      "machine": "credential",
+      "from": "ACTIVE",
+      "to": "REVOKED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "credential.2.allowed",
+      "machine": "credential",
+      "from": "ACTIVE",
+      "to": "EXPIRED",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "credential_expired"
+      ],
+      "expected": true
+    },
+    {
+      "id": "credential.2.missing_credential_expired",
+      "machine": "credential",
+      "from": "ACTIVE",
+      "to": "EXPIRED",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority"
+      ],
+      "expected": false
+    },
+    {
+      "id": "session.1.allowed",
+      "machine": "session",
+      "from": "ACTIVE",
+      "to": "REVOKED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "session.2.allowed",
+      "machine": "session",
+      "from": "ACTIVE",
+      "to": "EXPIRED",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "credential_expired"
+      ],
+      "expected": true
+    },
+    {
+      "id": "grant.1.allowed",
+      "machine": "grant",
+      "from": "ACTIVE",
+      "to": "REVOKED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "grant.2.allowed",
+      "machine": "grant",
+      "from": "ACTIVE",
+      "to": "EXPIRED",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "credential_expired"
+      ],
+      "expected": true
+    },
+    {
+      "id": "acceptance.1.allowed",
+      "machine": "acceptance",
+      "from": "ABSENT",
+      "to": "ACCEPTED",
+      "owner": "PRODUCER",
+      "permission": "event:write",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.1.allowed",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "due",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.1.missing_committed_subject",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "lease",
+        "due",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.1.missing_lease",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "due",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.1.missing_due",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.1.missing_no_security_hold",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "due",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.1.missing_assigned_stage",
+      "machine": "event_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "due",
+        "no_security_hold"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.2.allowed",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "ARCHIVED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "object_verified",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.2.missing_object_verified",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "ARCHIVED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.3.allowed",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "retry_budget",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.3.missing_retry_budget",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.4.allowed",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "FAILED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "permanent_or_exhausted",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.4.missing_permanent_or_exhausted",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "FAILED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.5.allowed",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "QUARANTINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reason",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.6.allowed",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease_expired",
+        "retry_budget"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.6.missing_lease_expired",
+      "machine": "event_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "retry_budget"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.7.allowed",
+      "machine": "event_archive",
+      "from": "FAILED",
+      "to": "PENDING",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "logical_identity",
+        "not_completed",
+        "no_security_hold"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.7.missing_logical_identity",
+      "machine": "event_archive",
+      "from": "FAILED",
+      "to": "PENDING",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "not_completed",
+        "no_security_hold"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.7.missing_not_completed",
+      "machine": "event_archive",
+      "from": "FAILED",
+      "to": "PENDING",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "logical_identity",
+        "no_security_hold"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.8.allowed",
+      "machine": "event_archive",
+      "from": "ARCHIVED",
+      "to": "EXPIRED",
+      "owner": "POLICY_WORKER",
+      "permission": "retention:expire",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "expiry_authorized",
+        "no_legal_hold"
+      ],
+      "expected": true
+    },
+    {
+      "id": "event_archive.8.missing_expiry_authorized",
+      "machine": "event_archive",
+      "from": "ARCHIVED",
+      "to": "EXPIRED",
+      "owner": "POLICY_WORKER",
+      "permission": "retention:expire",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "no_legal_hold"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.8.missing_no_legal_hold",
+      "machine": "event_archive",
+      "from": "ARCHIVED",
+      "to": "EXPIRED",
+      "owner": "POLICY_WORKER",
+      "permission": "retention:expire",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "expiry_authorized"
+      ],
+      "expected": false
+    },
+    {
+      "id": "manifest_archive.1.allowed",
+      "machine": "manifest_archive",
+      "from": "WAITING_FOR_SEAL",
+      "to": "PENDING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:seal_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "seal_ready",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.1.missing_seal_ready",
+      "machine": "manifest_archive",
+      "from": "WAITING_FOR_SEAL",
+      "to": "PENDING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:seal_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "manifest_archive.2.allowed",
+      "machine": "manifest_archive",
+      "from": "PENDING",
+      "to": "WRITING",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_manifest",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "due",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.3.allowed",
+      "machine": "manifest_archive",
+      "from": "WRITING",
+      "to": "ARCHIVED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_manifest",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "object_verified",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.4.allowed",
+      "machine": "manifest_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_manifest",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "retry_budget",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.5.allowed",
+      "machine": "manifest_archive",
+      "from": "WRITING",
+      "to": "FAILED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_manifest",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "permanent_or_exhausted",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.6.allowed",
+      "machine": "manifest_archive",
+      "from": "WRITING",
+      "to": "QUARANTINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:archive_manifest",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reason",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.7.allowed",
+      "machine": "manifest_archive",
+      "from": "WRITING",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease_expired",
+        "retry_budget"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.8.allowed",
+      "machine": "manifest_archive",
+      "from": "FAILED",
+      "to": "PENDING",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "logical_identity",
+        "not_completed",
+        "no_security_hold"
+      ],
+      "expected": true
+    },
+    {
+      "id": "manifest_archive.9.allowed",
+      "machine": "manifest_archive",
+      "from": "ARCHIVED",
+      "to": "EXPIRED",
+      "owner": "POLICY_WORKER",
+      "permission": "retention:expire",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "expiry_authorized",
+        "no_legal_hold"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.1.allowed",
+      "machine": "local_evidence",
+      "from": "WAITING_FOR_SEQUENCE",
+      "to": "CHAINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:chain_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "next_sequence",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.1.missing_next_sequence",
+      "machine": "local_evidence",
+      "from": "WAITING_FOR_SEQUENCE",
+      "to": "CHAINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:chain_event",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "local_evidence.2.allowed",
+      "machine": "local_evidence",
+      "from": "CHAINED",
+      "to": "SEALED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:seal_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "seal_ready",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.3.allowed",
+      "machine": "local_evidence",
+      "from": "WAITING_FOR_SEQUENCE",
+      "to": "HELD",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.4.allowed",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "WAITING_FOR_SEQUENCE",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "logical_identity",
+        "next_sequence",
+        "restore_waiting"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.4.missing_hold_released",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "WAITING_FOR_SEQUENCE",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "logical_identity",
+        "next_sequence",
+        "restore_waiting"
+      ],
+      "expected": false
+    },
+    {
+      "id": "local_evidence.4.missing_restore_waiting",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "WAITING_FOR_SEQUENCE",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "logical_identity",
+        "next_sequence"
+      ],
+      "expected": false
+    },
+    {
+      "id": "local_evidence.5.allowed",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "CHAINED",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "logical_identity",
+        "evidence_checked",
+        "restore_chained"
+      ],
+      "expected": true
+    },
+    {
+      "id": "local_evidence.5.missing_evidence_checked",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "CHAINED",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "logical_identity",
+        "restore_chained"
+      ],
+      "expected": false
+    },
+    {
+      "id": "local_evidence.5.missing_restore_chained",
+      "machine": "local_evidence",
+      "from": "HELD",
+      "to": "CHAINED",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "logical_identity",
+        "evidence_checked"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.1.allowed",
+      "machine": "provider",
+      "from": "WAITING_FOR_SEAL",
+      "to": "READY",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "seal_ready",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.2.allowed",
+      "machine": "provider",
+      "from": "READY",
+      "to": "SIGNED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "saved_intent",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.2.missing_saved_intent",
+      "machine": "provider",
+      "from": "READY",
+      "to": "SIGNED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.2.missing_saved_signed",
+      "machine": "provider",
+      "from": "READY",
+      "to": "SIGNED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "saved_intent",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.3.allowed",
+      "machine": "provider",
+      "from": "SIGNED",
+      "to": "SUBMITTED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "saved_signed",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.3.missing_observation",
+      "machine": "provider",
+      "from": "SIGNED",
+      "to": "SUBMITTED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.4.allowed",
+      "machine": "provider",
+      "from": "SUBMITTED",
+      "to": "MINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "canonical_mined",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.4.missing_canonical_mined",
+      "machine": "provider",
+      "from": "SUBMITTED",
+      "to": "MINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.5.allowed",
+      "machine": "provider",
+      "from": "MINED",
+      "to": "CONFIRMED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "canonical_mined",
+        "confirmation_policy",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.5.missing_confirmation_policy",
+      "machine": "provider",
+      "from": "MINED",
+      "to": "CONFIRMED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "canonical_mined",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.6.allowed",
+      "machine": "provider",
+      "from": "SIGNED",
+      "to": "RECONCILE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.7.allowed",
+      "machine": "provider",
+      "from": "MINED",
+      "to": "REORGED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "reorg_detected",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.7.missing_reorg_detected",
+      "machine": "provider",
+      "from": "MINED",
+      "to": "REORGED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.8.allowed",
+      "machine": "provider",
+      "from": "REORGED",
+      "to": "RECONCILE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:anchor_batch",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.9.allowed",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "SIGNED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.9.missing_reconciled",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "SIGNED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "observation",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.10.allowed",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "SUBMITTED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "saved_signed",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.11.allowed",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "MINED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "canonical_mined",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider.12.allowed",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "CONFIRMED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.1.allowed",
+      "machine": "provider_outcome",
+      "from": "PENDING",
+      "to": "UNKNOWN",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.2.allowed",
+      "machine": "provider_outcome",
+      "from": "PENDING",
+      "to": "SUCCESS",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.3.allowed",
+      "machine": "provider_outcome",
+      "from": "PENDING",
+      "to": "FAILED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.4.allowed",
+      "machine": "provider_outcome",
+      "from": "UNKNOWN",
+      "to": "SUCCESS",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.5.allowed",
+      "machine": "provider_outcome",
+      "from": "UNKNOWN",
+      "to": "FAILED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.6.allowed",
+      "machine": "provider_outcome",
+      "from": "SUCCESS",
+      "to": "UNKNOWN",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "provider_outcome.7.allowed",
+      "machine": "provider_outcome",
+      "from": "FAILED",
+      "to": "UNKNOWN",
+      "owner": "RUNTIME_WORKER",
+      "permission": "stage:reconcile",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "reconciled",
+        "observation",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "verification.1.allowed",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "LOCAL_VALID",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "evidence_checked"
+      ],
+      "expected": true
+    },
+    {
+      "id": "verification.2.allowed",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "VERIFIED",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "external_checked"
+      ],
+      "expected": true
+    },
+    {
+      "id": "verification.2.missing_external_checked",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "VERIFIED",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority"
+      ],
+      "expected": false
+    },
+    {
+      "id": "verification.3.allowed",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "MISMATCH",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "evidence_checked"
+      ],
+      "expected": true
+    },
+    {
+      "id": "verification.4.allowed",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "INDETERMINATE",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "observation"
+      ],
+      "expected": true
+    },
+    {
+      "id": "verification.5.allowed",
+      "machine": "verification",
+      "from": "PENDING",
+      "to": "EVIDENCE_EXPIRED",
+      "owner": "AUDITOR",
+      "permission": "proof:verify",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expiry_authorized"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.1.allowed",
+      "machine": "scheduler",
+      "from": "READY",
+      "to": "LEASED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "job:execute",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "due",
+        "no_security_hold",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.2.allowed",
+      "machine": "scheduler",
+      "from": "LEASED",
+      "to": "DONE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "job:execute",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.3.allowed",
+      "machine": "scheduler",
+      "from": "LEASED",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_WORKER",
+      "permission": "job:execute",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "retry_budget",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.4.allowed",
+      "machine": "scheduler",
+      "from": "LEASED",
+      "to": "PARKED",
+      "owner": "RUNTIME_WORKER",
+      "permission": "job:execute",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "permanent_or_exhausted",
+        "assigned_stage"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.5.allowed",
+      "machine": "scheduler",
+      "from": "LEASED",
+      "to": "RETRY_DUE",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease_expired",
+        "retry_budget"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.6.allowed",
+      "machine": "scheduler",
+      "from": "RETRY_DUE",
+      "to": "READY",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "due"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.7.allowed",
+      "machine": "scheduler",
+      "from": "READY",
+      "to": "HELD",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.8.allowed",
+      "machine": "scheduler",
+      "from": "HELD",
+      "to": "READY",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:hold",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "hold_released",
+        "not_completed",
+        "logical_identity"
+      ],
+      "expected": true
+    },
+    {
+      "id": "scheduler.9.allowed",
+      "machine": "scheduler",
+      "from": "PARKED",
+      "to": "READY",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "not_completed",
+        "logical_identity",
+        "no_security_hold"
+      ],
+      "expected": true
+    },
+    {
+      "id": "dispatch.1.allowed",
+      "machine": "dispatch",
+      "from": "PENDING",
+      "to": "LEASED",
+      "owner": "RUNTIME_RELAY",
+      "permission": "dispatch:publish",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "due"
+      ],
+      "expected": true
+    },
+    {
+      "id": "dispatch.2.allowed",
+      "machine": "dispatch",
+      "from": "LEASED",
+      "to": "SENT",
+      "owner": "RUNTIME_RELAY",
+      "permission": "dispatch:publish",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease",
+        "observation"
+      ],
+      "expected": true
+    },
+    {
+      "id": "dispatch.3.allowed",
+      "machine": "dispatch",
+      "from": "LEASED",
+      "to": "PENDING",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "lease_expired"
+      ],
+      "expected": true
+    },
+    {
+      "id": "hold.1.allowed",
+      "machine": "hold",
+      "from": "ACTIVE",
+      "to": "RELEASED",
+      "owner": "TENANT_ADMIN",
+      "permission": "tenant:admin",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "privacy_safe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "tenant.forbidden_RETIRED_ACTIVE",
+      "machine": "tenant",
+      "from": "RETIRED",
+      "to": "ACTIVE",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "tenant.forbidden_ACTIVE_RETIRED",
+      "machine": "tenant",
+      "from": "ACTIVE",
+      "to": "RETIRED",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "credential.forbidden_EXPIRED_ACTIVE",
+      "machine": "credential",
+      "from": "EXPIRED",
+      "to": "ACTIVE",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "scheduler.forbidden_DONE_READY",
+      "machine": "scheduler",
+      "from": "DONE",
+      "to": "READY",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.forbidden_RECONCILE_READY",
+      "machine": "provider",
+      "from": "RECONCILE",
+      "to": "READY",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "provider.forbidden_REORGED_SIGNED",
+      "machine": "provider",
+      "from": "REORGED",
+      "to": "SIGNED",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "event_archive.forbidden_EXPIRED_PENDING",
+      "machine": "event_archive",
+      "from": "EXPIRED",
+      "to": "PENDING",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "acceptance.forbidden_ACCEPTED_ABSENT",
+      "machine": "acceptance",
+      "from": "ACCEPTED",
+      "to": "ABSENT",
+      "owner": "RECOVERY_OPERATOR",
+      "permission": "job:replay",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "expected_version",
+        "reason",
+        "activation_ready",
+        "new_grants",
+        "committed_subject",
+        "lease",
+        "no_security_hold",
+        "object_verified",
+        "due",
+        "retry_budget",
+        "permanent_or_exhausted",
+        "next_sequence",
+        "seal_ready",
+        "saved_intent",
+        "saved_signed",
+        "observation",
+        "canonical_mined",
+        "confirmation_policy",
+        "reorg_detected",
+        "reconciled",
+        "evidence_checked",
+        "external_checked",
+        "expiry_authorized",
+        "no_legal_hold",
+        "logical_identity",
+        "not_completed",
+        "hold_released",
+        "credential_expired",
+        "lease_expired",
+        "grace_elapsed",
+        "privacy_safe",
+        "restore_waiting",
+        "restore_chained",
+        "assigned_stage"
+      ],
+      "expected": false
+    },
+    {
+      "id": "dispatch.forbidden_SENT_PENDING",
+      "machine": "dispatch",
+      "from": "SENT",
+      "to": "PENDING",
+      "owner": "RUNTIME_SCHEDULER",
+      "permission": "job:schedule",
+      "satisfied_guards": [
+        "current_grant",
+        "writer_authority",
+        "committed_subject",
+        "grace_elapsed",
+        "not_completed"
+      ],
+      "expected": false
+    }
+  ]
+}

@@ -497,6 +497,12 @@ A failed sequence allocation must roll back with the accepted event. Use a fixed
 
 ### 4.5 State and recovery contract
 
+The versioned role/permission catalog and lifecycle edges are executable
+specification fixtures in `specs/fixtures/v1/permissions.json` and
+`specs/fixtures/v1/transitions.json`. See `specs/README.md` for their guard,
+transaction, retry and terminal-state interpretation. Static fixture checks
+do not substitute for runtime authorization or concurrency verification.
+
 | Dimension | Allowed progression and meaning |
 |---|---|
 | Acceptance | Absent until commit, then `ACCEPTED` with immutable receipt. A downstream failure cannot revoke acceptance. |

@@ -2,8 +2,8 @@
 
 ## Current position
 
-M00 is verified. M01.01–M01.03 are complete; next task: **M01.04**, write
-the machine-readable role/permission matrix and state transition fixtures.
+M00 is verified. M01.01–M01.04 are complete; next task: **M01.05**, freeze
+canonicalization v1, proof v1 and independently checked reference vectors.
 No application code has been created.
 
 ## M00 · Verify the existing starting point — VERIFIED
@@ -97,6 +97,35 @@ were expected or run for this read-only inventory milestone.
 - Next exact task: M01.04; read `PLANS.md` sections 4.3–4.5 and implement
   the permission and transition fixtures before application scaffolding.
 
+### M01.04 — Permission and transition fixtures — VERIFIED (static contracts)
+
+- Owner: Codex; checkpoint 2026-12-21T08:18:02Z; branch `master`, base
+  `b46f849`. Worktree was clean before this task. No migrations or application
+  behavior changed; D03/D04 and PLANS.md sections 4.3–4.5 govern the fixtures.
+- Added versioned `permissions.json`, `transitions.json`,
+  `authorization-cases.json` and `transition-cases.json` under
+  `specs/fixtures/v1/`. Ten human/service roles and 15 state machines record
+  legal predecessors, owner, required permission, guards, commit unit, allowed
+  retry policy and terminal conditions. Includes expiration, suspension,
+  unknown outcomes, holds and reorganization.
+- Added `scripts/check_lifecycle.py` and integrated it into the existing
+  contract checker. Checks cover API permission ownership, grant ceilings,
+  tenant/app/installation boundaries, status-schema agreement, graph
+  reachability, terminal states and negative authorization/guard scenarios.
+- Clarified suspended-tenant service processing, held-state restoration,
+  local retention disabled, and successor dispatches after SENT in
+  `specs/README.md`; linked the fixtures from ARCHITECTURE.md.
+- V11 static contract checks: `python scripts/check_contracts.py` exit 0:
+  28 schemas, 41 API operations, 14 M01.03 fixtures, 10 roles, 15 machines,
+  35 authorization cases and 118 transition cases pass. Sanitized evidence:
+  `artifacts/m01-04/static-check.txt` (ignored). `git diff --check` exit 0.
+- Limits: outcomes evaluate synthetic trusted guard facts only. No runtime
+  tenant isolation, expired-lease race, database rollback, provider reorg or
+  external-effect replay is claimed. Those gates require M03–M09 integration
+  checks. The remaining M01 tasks are still required before its gate passes.
+- Next exact task: M01.05; read PLANS.md sections 4.2/4.6 and the V11/V26
+  contracts, then freeze reference fixtures using independent expected values.
+
 Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
 matrix, state transitions, canonicalization v1, proof v1, reference vectors,
 threat model, decision log.
@@ -115,6 +144,7 @@ All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
 
 ## Working tree
 
-Current changes include M01 requirements, architecture and progress updates,
-new `specs/` contracts and `scripts/check_contracts.py`, plus the pre-existing
-README.md edit. No application source or migrations have been added.
+M01.04 changes architecture/progress and the contract fixture documentation,
+adds four lifecycle/permission fixture files and the lifecycle checker, and
+extends the existing contract check entry point. No application source or
+migrations have been added.

@@ -85,5 +85,52 @@ No schema changes alone authorize migration of persisted events.
 The cross-tenant fixture is structurally valid and expects a runtime 403 for
 tenant-a credentials. The duplicate-key fixture expects parser rejection before
 schema validation. M03/M04 must register runtime test names for both cases.
-M01.04 owns the machine-readable role and transition fixtures, M01.05 the
-canonical/proof vectors, and M01.08 the full route/example walkthrough gate.
+M01.05 owns the canonical/proof vectors, and M01.08 the full route/example
+walkthrough gate.
+
+## Role and lifecycle fixtures (M01.04)
+
+- `fixtures/v1/permissions.json` contains the permission catalog and role
+  eligibility ceilings. Suggested default permissions still require explicit
+  current grants. Tenant administration needs tenant scope; event and job
+  operations also need application scope. Installation permissions remain
+  separate. Internal service permissions never authorize public API actions.
+- `fixtures/v1/transitions.json` contains 15 state machines. Each edge records
+  legal predecessors, target, owning role, required permission, named guards,
+  SQL commit unit and retry policy. Guard and transaction catalogs supply the
+  meanings. Unspecified edges deny; terminal states have no outgoing edges.
+- `authorization-cases.json` supplies synthetic trusted context and expected
+  permission outcomes. `transition-cases.json` supplies edge/guard examples,
+  missing-precondition cases and forbidden shortcuts. The checker interprets
+  those declared facts; it does not obtain or verify real identity or leases.
+
+Runtime roles distinguish relay, scheduler, stage worker and policy worker.
+A stage worker needs its stage permission and, for generic claim/completion,
+`job:execute`, with an independently checked assigned stage matching the durable
+job. Recovery permissions are separate from tenant administration. A suspended
+tenant permits only explicitly scoped recovery and committed service work;
+ordinary user access and ingestion remain blocked. Expired/revoked credentials,
+stale authorization versions and revoked memberships deny access. Worker
+authorization uses its service identity, not the original producer credential.
+
+`HELD` remembers the preceding local evidence state. Release may restore only
+that recorded state after evidence and safety checks, never invent a chain
+entry. The `hold` machine describes tenant legal/policy holds; security holds
+on processing use the scheduler/evidence machines and recovery permissions.
+`EXPIRED` archive data is a deliberate lifecycle outcome with no active legal
+hold; policy execution is disabled locally. `UNKNOWN` provider outcome enters
+reconciliation, and `REORGED` cannot go directly to signing. Preserve original
+receipts, observations, signed intent and historical reports in all cases.
+
+`DONE` jobs cannot replay. `PARKED` ends an execution generation and requires
+explicit scoped replay. `SENT` terminates one dispatch attempt, not its job:
+the scanner may create a successor PENDING dispatch for an unfinished job
+after the grace interval, retaining the old acknowledgement. `CONFIRMED` and
+`VERIFIED` are observations that may later become stale; they are not global
+terminal states. New verification reports preserve earlier reports.
+
+`python scripts/check_contracts.py` now checks these fixtures as well as the
+M01.03 contracts: permission coverage for every API operation, ownership and
+guard references, graph reachability, terminal edges, status-schema agreement,
+and expected positive/negative outcomes. Runtime security, concurrency, lease
+expiry, rollback and side-effect replay tests remain M03–M09 responsibilities.
