@@ -1,37 +1,50 @@
 # Progress
 
-## Completed — Milestone 1 (in progress): Audit Event Ingestion
+## Current position (per PLANS.md M00–M01)
 
-- PLANS.md: milestone 1 plan (scope, out-of-scope, definition of done).
-- Domain layer:
-  - `src/audit_system/domain/value_objects.py` — EventId, TenantId,
-    ApplicationId, Actor, Resource.
-  - `src/audit_system/domain/status.py` — acceptance/archive/proof/processing
-    status constants (kept separate per ARCHITECTURE.md §15).
-  - `src/audit_system/domain/exceptions.py` — AuditDomainError,
-    InvalidAuditEventError, ConflictingAuditEventError.
-  - `src/audit_system/domain/audit_event.py` — AuditEvent aggregate with
-    content_signature-based duplicate detection, is_accepted(),
-    content_matches(). No external framework imports.
-- Application layer:
-  - `src/audit_system/application/ports/repository.py` — AuditRepository port.
-  - `src/audit_system/application/ports/unit_of_work.py` — UnitOfWork port.
-  - `src/audit_system/application/use_cases/ingest_audit_event.py` —
-    IngestAuditEventUseCase handling new events, duplicates, and conflicts,
-    returning an AcceptanceReceipt.
-- Tests (7 passing):
-  - `tests/test_audit_event.py` — duplicate detection, acceptance default.
-  - `tests/test_ingest_use_case.py` — new event commit, duplicate dedup,
-    conflict on differing content.
+The repository is at the documented starting point. Prior implementation
+notes referenced "Milestone 1 ingestion" using `src/audit_system/` and
+`POST /audit-events`; that work was removed because PLANS.md prescribes
+`src/audit_platform/`, `POST /v1/events`, and 202 receipts, with ingestion as
+the M04 end-to-end slice — not the starting point.
 
-## Not yet done
+## M00 · Verify the existing starting point — IN_PROGRESS
 
-- Flask REST inbound adapter (`POST /audit-events`).
-- SQLAlchemy/MySQL outbound repository + unit of work.
-- Bootstrap / app wiring.
-- Requirements file for third-party deps (Flask, SQLAlchemy, etc.).
+Gate: V01 — current tree summary and first unfinished task.
 
-## Blockers / open decisions
+Completed:
+- Inspected repository root, git status, tracked files.
+- Read REQUIREMENTS.md, ARCHITECTURE.md, PLANS.md, AGENTS.md, TESTING.md,
+  README.md, DECISIONS.md.
+- Confirmed PLANS.md is the M00–M15 execution plan (sections 1–7); M04 is the
+  first end-to-end ingestion/search slice.
+- Confirmed no application source, migrations, compose file, or CI exists yet.
+- Removed premature `src/audit_system/` ingestion code (out-of-order vs plan).
+- Created DECISIONS.md with D01–D09 and scope boundaries.
 
-- Authentication mechanism for FR-02 is TBD (milestone 1 uses a placeholder
-  authenticated context).
+Remaining:
+- Record M00 evidence checkpoint (tree summary, prerequisites for M01/M02).
+- List missing prerequisites without creating an application.
+
+## M01 · Make requirements executable — PENDING
+
+Contracts: OpenAPI, event/receipt/error/job/manifest/proof schemas, role
+matrix, state transitions, canonicalization v1, proof v1, reference vectors,
+threat model, decision log.
+
+## Not yet started
+
+- M02: runnable local foundation (Compose, migrations, probes, CI, tests)
+- M03: installation, identity, tenant administration
+- M04: first usable ingestion/search slice
+- M05–M15: async delivery, sealing, archive, anchoring, recovery, journeys,
+  qualification, release
+
+## Open decisions
+
+All recorded in DECISIONS.md (D01–D09). None block safe local M00/M01 work.
+
+## Working tree
+
+Clean except tracked edits to ARCHITECTURE.md, PLANS.md, PROGRESS.md and new
+DECISIONS.md. No application source, migrations, or tests present.
