@@ -1229,7 +1229,7 @@ Close a milestone only when all of its selected tasks and required tests have ev
 ### Primary technical references
 
 Verify features against pinned releases, accounts and Regions when implementing. Links define external behavior. The workflow choices, workload numbers and release gates in this plan are project proposals.
-
+ 
 | Topic | References |
 |---|---|
 | Local services and test isolation | [Compose networking](https://docs.docker.com/compose/how-tos/networking/), [startup ordering](https://docs.docker.com/compose/how-tos/startup-order/), [project names](https://docs.docker.com/compose/how-tos/project-name/), [one-off commands](https://docs.docker.com/reference/cli/docker/compose/run/) |

@@ -89,7 +89,7 @@ The numbered sequence preserves the earlier master plan and local runbook. All m
 | [M13](#m13) | Verified M12 staging | Staging security, failover, provider and load evidence |
 | [M14](#m14) | M11 for rehearsal, M13 for AWS drills | Single-writer recovery and failback measured |
 | [M15](#m15) | Selected release gates | Repeatable installation, upgrade, rollback, handoff and release decision |
-
+ 
 **Select the delivery track in M01 and record it.**
 
 - **Local development and evaluation is the default.** Complete M00–M11, M12 packaging and offline validation, M14 isolated rehearsal and M15 local handoff. Use synthetic data, local services, test keys and a development chain. Label unexecuted cloud work explicitly.
